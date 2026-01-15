@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompliCheck - ABPI Code Compliance Checker</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✓</text></svg>">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .loading { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+  </style>
+</head>
+<body class="bg-slate-100">
+  <div id="root"></div>
+  <script type="text/babel">
+
+// EXACT VERBATIM TEXT FROM ABPI CODE OF PRACTICE 2024
+// COMPLETE ABPI CODE OF PRACTICE 2024 - ALL 31 CLAUSES
+// Verbatim text extracted from official ABPI Code 2024 PDF
+// Replace the ABPI_CLAUSES constant in CompliCheck_v2.jsx with this
+
+const ABPI_CLAUSES = {
+  "1": {
+    title: "Scope of the Code and Definition of Certain Terms",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "Medium",
+    fullText: `1.1 This Code applies to the promotion of medicines to members of the United Kingdom (UK) health professions and to other relevant decision makers. For the purposes of the application of the Code, the UK includes the Channel Islands and the Isle of Man. The Code also applies to a number of areas which are non-promotional, including information made available to the public about prescription only medicines. It does not apply to the promotion of over-the-counter (OTC) medicines to members of the health professions when the object of that promotion is to encourage their purchase by members of the public.
+
+1.2 Information or promotional material about medicines which is placed on the internet outside the UK will be regarded as coming within the scope of the Code, if it was placed there by:
+• a UK company/with a UK company's authority, or
+• an affiliate of a UK company, or with the authority of such a company, and it makes specific reference to the availability or use of the medicine in the UK.
+
+1.3 'Collaborative working' refers to pharmaceutical companies working with other organisations to deliver initiatives which either enhance patient care or are for the benefit of patients or alternatively benefit the National Health Service (NHS) and, as a minimum, maintain patient care. Further details are given in Clause 20.
+
+1.4 'Contribution to costs related to events' in relation to the disclosure of transfers of value means providing or covering the costs of travel, accommodation and/or registration fees to support the attendance of an individual to an event organised or created by a company and/or independent organisation.
+
+1.5 'Donations and grants' collectively mean providing funds, benefits-in-kind or services freely given for the purpose of supporting healthcare, scientific research or education, with no consequent obligation on the recipient organisation, institution and the like to provide goods or services to the benefit of the pharmaceutical company in return. Donations and grants to individuals are prohibited.
+
+1.6 'Europe' comprises those countries that are within the European Union and other countries with a trade association that is a member of the European Federation of Pharmaceutical Industries and Associations (EFPIA).
+
+1.7 'Events' includes all professional, promotional, scientific and educational meetings, congresses, conferences, symposia, and other similar events organised or sponsored by or on behalf of a company.
+
+1.8 'Healthcare organisation' means either a healthcare, medical or scientific association or organisation such as a hospital, clinic, foundation, university or other teaching institution or learned society whose business address, place of incorporation or primary place of operation is in Europe or an organisation through which one or more health professionals or other relevant decision makers provide services.
+
+1.9 'Health professional' includes any member of the medical, dental, pharmacy or nursing profession and any other person who in the course of their professional activities may administer, prescribe, purchase, recommend or supply a medicine.
+
+1.10 'Hospitality' is limited to travel, subsistence (food and drink), accommodation and genuine registration fees extended in connection with events/meetings.
+
+1.11 'Medicine' means any branded or unbranded medicine intended for use in humans which requires a marketing authorisation.
+
+1.12 'Non-interventional study' is defined as a study of a marketed medicine where the medicine is prescribed in the usual manner in accordance with the terms of its marketing authorisation.
+
+1.13 'Other relevant decision maker' particularly includes someone with an NHS role who could influence in any way the administration, consumption, prescription, purchase, recommendation, sale, supply or use of any medicine but who is not a health professional.
+
+1.14 'Over-the-counter medicine' (OTC) means a medicine or particular pack of medicine which is primarily advertised to the public for use in self-medication.
+
+1.15 'Patient organisation' means an organisation mainly comprised of patients and/or caregivers or any user organisation such as a disability organisation, carer or relative organisation and consumer organisation that represents and/or supports the needs of patients and/or caregivers.
+
+1.16 'Individual representing a patient organisation' means a person who is mandated to represent and express the views of a patient organisation.
+
+1.17 'Promotion' means any activity undertaken by a pharmaceutical company or with its authority which promotes the administration, consumption, prescription, purchase, recommendation, sale, supply or use of its medicines.
+
+It includes:
+• journal and direct mail advertising
+• the activities of representatives, including any electronic or printed material used by them
+• the supply of samples
+• the provision of inducements to prescribe, supply, administer, recommend, buy or sell medicines by the gift, offer or promise of any benefit or bonus, whether in money or in-kind
+• the provision of hospitality for promotional purposes
+• the sponsorship of promotional events/meetings
+• the sponsorship of scientific events/meetings, including payment of travelling and accommodation expenses in connection therewith
+• all other promotion.
+
+1.18 'Promotional aid' means a non-monetary item given for a promotional purpose. Promotional aids may be given to health professionals and other relevant decision makers only in accordance with Clause 10.5.
+
+1.19 'Representative' means a representative calling on members of the health professions and other relevant decision makers in relation to the promotion of medicines.
+
+1.20 'Research and development transfers of value' means, for the purposes of disclosure, transfers of value to health professionals or healthcare organisations related to the planning or conduct of non-clinical studies, clinical trials, and non-interventional studies.
+
+1.21 'Sample' means a small supply of a medicine provided to health professionals so that they may familiarise themselves with it and acquire experience in dealing with it.
+
+1.22 'Sponsorship' means a contribution, financial or otherwise, in whole or in part provided by or on behalf of a company, towards an activity performed, organised, created, etc. by a healthcare organisation, patient organisation or other independent organisation.
+
+1.23 'Support' in this context is the provision of a financial contribution, in whole or in part, whether paid directly or indirectly to individual health professionals or other relevant decision makers to attend events/meetings.
+
+1.24 'Third party' means a legal person/entity or individual that represents a company or interacts with other parties on behalf of a company or relating to a company's medicine.
+
+1.25 'Transfer of value' means a direct or indirect transfer of value, whether in cash, in-kind or otherwise, made, whether for promotional purposes or otherwise, in connection with the development or sale of medicines.`,
+    supplementary: `Clause 1.1 Scope of the Code
+The Code applies to the promotion of medicines to members of the health professions and to other relevant decision makers as specified in Clause 1.1. This includes promotion at events/meetings for UK residents held outside the UK. It also applies to promotion to UK health professionals and other relevant decision makers at international events/meetings held outside the UK, except that the promotional material distributed at such events/meetings will need to comply with local requirements.
+
+The Code does not apply to the promotion of over-the-counter (OTC) medicines to members of the health professions when the object of that promotion is to encourage their purchase by members of the public. Thus, for example, an advertisement to doctors for an OTC medicine does not come within the scope of the Code if its purpose is to encourage doctors to recommend the purchase of the medicine by patients. Where the advertisement is designed to encourage doctors to prescribe the medicine, then it comes within the scope of the Code.
+
+Advertisements for OTC medicines to pharmacists are outside the scope of the Code. Advertisements to pharmacists for other medicines come within the scope of the Code.
+
+Companies should be aware that if a non-promotional item is used for a promotional purpose, it would come within the definition of promotion.
+
+Clause 1.1 Journals with an International Distribution
+The Code applies to the advertising of medicines in professional journals which are produced in the UK and/or intended for a UK audience.
+
+Clause 1.1 Advertising to the Public and Advertising OTC Medicines to Health Professionals
+The promotion of medicines to the public for self-medication is covered by the Consumer Code of the Proprietary Association of Great Britain (PAGB).`
+  },
+  "2": {
+    title: "Upholding Confidence in the Industry",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "High",
+    fullText: `Activities or materials must never be such as to bring discredit upon, or reduce confidence in, the pharmaceutical industry.`,
+    supplementary: `A ruling of a breach of this clause is a sign of particular censure and is reserved for such circumstances.
+
+Examples of activities that are likely to be in breach of Clause 2 include:
+• prejudicing patient safety and/or public health
+• excessive hospitality
+• inducements to prescribe
+• unacceptable payments
+• inadequate action leading to a breach of undertaking
+• promotion prior to the grant of a marketing authorisation
+• conduct of company employees/agents that falls short of competent care
+• multiple/cumulative breaches of a similar and serious nature in the same therapeutic area within a short period of time.`
+  },
+  "3": {
+    title: "Obligations",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "High",
+    fullText: `3.1 A medicine must not be promoted prior to the grant of the marketing authorisation which permits its sale or supply.
+
+3.2 Prescription only medicines must not be advertised to the public. This prohibition does not apply to vaccination and other campaigns carried out by companies and approved by the health ministers.
+
+3.3 When an undertaking has been given in relation to a ruling under the Code, the company concerned must ensure that it complies with that undertaking.
+
+3.4 Companies must comply with all applicable codes, laws and regulations to which they are subject.
+
+3.5 Gifts for personal benefit (such as sporting or entertainment tickets, social courtesy gifts) are prohibited and must not be given, either directly or indirectly, to any individual health professional, other relevant decision maker or individual associated with a healthcare organisation or patient organisation.
+
+Providing or offering cash, cash equivalents or the provision of services that confer a personal benefit to the recipient is prohibited.
+
+3.6 Materials and activities must not be disguised promotion.
+
+3.7 Each company must appoint a senior employee to be responsible for ensuring that the company meets the requirements of the Code.`,
+    supplementary: `Clause 3.1 Marketing Authorisation
+The legitimate exchange of medical and scientific information during the development of a medicine is not prohibited, provided that any such information or activity does not constitute promotion which is prohibited under this or any other clause.
+
+Clause 3.1 Advance Notification of New Products or Product Changes Which May Significantly Affect Expenditure
+NHS organisations and others involved in the purchase of medicines need to estimate their likely budgets in advance, so there is a need for them to receive advance information about the introduction of new medicines or changes to existing medicines which may significantly affect their level of expenditure.
+
+Non-promotional information can be provided as advance notification, but it must:
+i. relate to a product which contains a new active substance, or contains an active substance prepared in a new way, such as by the use of biotechnology, or is to have a significant addition to the existing range of authorised indications, or is to have a novel and innovative means of administration
+ii. only be directed to those responsible for making policy decisions on budgets and not those only expected to prescribe
+iii. state whether or not a new medicine or a change to an existing medicine is the subject of a UK marketing authorisation
+iv. state the likely cost or savings and budgetary implications which must be such that they will significantly change the organisation's likely expenditure
+v. be factual and limited to that sufficient to provide an adequate but succinct account of the product's properties.
+
+The information provided must not:
+vi. be promotional in style – product logos should be avoided but company logos may be used; the brand name of the product may be included in moderation but it should not be stylised or used to excess
+vii. include mock up drafts of either summaries of product characteristics or package leaflets.
+
+Clauses 3.1 and 3.2 Temporary Authorisation for Sale or Supply Without a Marketing Authorisation
+In response to certain types of public health emergency, under UK law, the licensing authority may temporarily authorise the sale or supply of a medicine without a marketing authorisation.
+
+Clause 3.2 Advertising of Medicines to the Public
+The advertising of prescription only medicines to the public is also prohibited by the relevant regulations relating to advertising.
+
+The promotion of over-the-counter (OTC) medicines to the public for self-medication purposes is covered by the Consumer Code of the Proprietary Association of Great Britain (PAGB).
+
+Clause 3.4 Applicability of Codes
+Compliance with all applicable codes, laws and regulations to which a pharmaceutical company is subject is particularly relevant when activities/materials involve more than one country or when a company based in one country is involved in activities in another country.
+
+Activities carried out and materials used by a pharmaceutical company located in a European country must comply with the national code of that European country as well as the national code of the country in which the activities take place or the materials are used.
+
+Clause 3.7 Responsible Person
+There is an assumption that the responsible person is the managing director or chief executive or equivalent unless other formal arrangements have been made within the company.`
+  },
+  "4": {
+    title: "Responsibilities",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "Medium",
+    fullText: `4.1 Companies must have a scientific service to compile and collate all information received from any source about the medicines which they market.
+
+4.2 Companies must have a scientific service to deal with the approval and supervision of non-interventional studies. This scientific service must include a registered medical practitioner or a pharmacist registered in the UK who will be responsible for the oversight of non-interventional studies (including the review of any responsibilities relating to such studies, particularly those given to representatives) and certification of the protocol.
+
+4.3 Companies must document and publicly disclose certain transfers of value made directly or indirectly to health professionals, other relevant decision makers and healthcare organisations located in Europe as set out in Clause 28.
+
+4.4 Companies must document and publicly disclose annually donations and grants whether financial, non-financial or a benefit-in-kind, and sponsorship (including in relation to events/meetings) made to patient organisations.
+
+4.5 Companies must document and publicly disclose annually fees and expenses made to individual members of the public, including patients and journalists, for the provision of contracted services performed as set out in Clause 30.
+
+4.6 Companies must disclose details of clinical trials in accordance with the Joint Position on the Disclosure of Clinical Trial Information via Clinical Trial Registries and Databases and the Joint Position on the Publication of Clinical Trial Results in the Scientific Literature. Companies must include on the home page of their website information as to where details of their clinical trials can be found.
+
+4.7 Companies must publish the summary details and results of non-interventional studies of marketed medicines in a manner consistent with their parallel obligations with respect to clinical trials.
+
+4.8 Companies are responsible for information about their products which is issued by their agencies, e.g. communications, advertising, etc.`,
+    supplementary: `Clauses 4.1 and 4.2 Scientific Service
+Companies can have one scientific service in charge of both responsibilities or separate services with clearly delineated duties.
+
+Clause 4.6 Details of Clinical Trials
+This clause requires the provision of details about ongoing clinical trials (which must be registered within 21 days of initiation of patient enrolment) and the results of completed trials for medicines licensed for use and commercially available in at least one country.
+
+Further information can be found in the current Joint Position on the Disclosure of Clinical Trial Information via Clinical Trial Registries and Databases and the current Joint Position on the Publication of Clinical Trial Results in the Scientific Literature.
+
+Details about clinical trials must be limited to factual and non-promotional information. Such information must not constitute promotion to health professionals, other relevant decision makers or the public.`
+  },
+  "5": {
+    title: "High Standards and Suitability",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "High",
+    fullText: `5.1 Companies must maintain high standards at all times.
+
+5.2 All company personnel must maintain a high standard of ethical conduct in the discharge of their duties and comply with all relevant requirements of the Code.
+
+5.3 All material and activities must recognise the special nature of medicines and respect the professional standing or otherwise of the audience to which they are directed and must not be likely to cause offence.
+
+5.4 The name or photograph of a member of a health profession must not be used in any way that is contrary to the conventions of that profession.
+
+5.5 Extremes of format, size or cost of material must be avoided. Informational or educational materials must be inexpensive, directly relevant to the practice of medicine or pharmacy and directly beneficial to the care of patients.
+
+5.6 Material relating to medicines and their uses, whether promotional or not, and information relating to human health or diseases which is sponsored by a pharmaceutical company or in which a pharmaceutical company has any other involvement, must clearly indicate the role of that pharmaceutical company.
+
+The only exception to this is market research material if it is such that the name of the company involved is not required to be stated; then the material must state that it is commissioned by a pharmaceutical company.
+
+5.7 Material should only be provided or made available to those groups of people whose need for or interest in it can reasonably be assumed. Material should be tailored to the audience to whom it is directed.
+
+5.8 It should be made clear when a user is leaving any of the company's websites or websites sponsored by the company or is being directed to a website which is not that of the company.`,
+    supplementary: `Clause 5 High Standards and Suitability
+The special nature of medicines and the audience to which the information is directed require that the standards set for information about medicines are higher than those which might be acceptable for general commodity communications and advertising.
+
+Clause 5.1 High Standards
+Companies should have policies or similar to clearly communicate corporate standards, expectations and behaviour, and should provide appropriate training.
+
+Clause 5.2 High Standards and Conduct
+Companies are responsible under the Code for the acts and omissions of their personnel which come within the scope of the Code, even if they act contrary to the instructions which they have been given.
+
+Company personnel include members of staff, those retained by way of contract and third parties.
+
+Clause 5.3 Suitability
+Certain types, styles and methods of communication are unacceptable. These include:
+• the display of naked or partially naked people for the purpose of attracting attention to the material or the use of sexual imagery for that purpose
+• 'teaser' communication/advertising whereby material is intended to 'tease' the recipient by eliciting an interest in something which will be following or will be available at a later date without providing any actual information about it.
+
+Care should be taken with language, use of abbreviations, etc. and the use of emojis and the like.
+
+Clause 5.6 Declaration of Involvement
+The wording of the declaration of involvement must be unambiguous so that readers are immediately able to understand the extent of the company's involvement and influence. This is particularly important when companies are involved in the production of material which is circulated by an otherwise wholly independent party, such as supplements to health professional journals.
+
+The declaration of sponsorship must be sufficiently prominent to ensure that readers of sponsored material are aware of it at the outset.
+
+Clause 5.8 Sites Linked via Company Sites
+Sites linked via company sites are not necessarily covered by the Code.`
+  },
+  "6": {
+    title: "Information, Claims, Comparisons and Disparagement",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "High",
+    fullText: `Clauses 14 and 18 may also be relevant.
+
+6.1 Information, claims and comparisons must be accurate, balanced, fair, objective and unambiguous and must be based on an up-to-date evaluation of all the evidence and reflect that evidence clearly. They must not mislead either directly or by implication, by distortion, exaggeration or undue emphasis.
+
+Material must be sufficiently complete to enable recipients to form their own opinion of the therapeutic value of the medicine.
+
+6.2 Any information, claim or comparison must be capable of substantiation.
+
+Companies must provide substantiation, following a request for it as set out in Clauses 14.3 and 18.2. In addition, when data from a clinical trial is used, companies must ensure that where necessary, that trial has been registered and the results disclosed in accordance with Clause 4.6.
+
+6.3 All artwork, including illustrations, graphs and tables, must conform to the letter and spirit of the Code and, when taken from published studies, a reference must be given. Graphs and tables must be presented in such a way as to give a clear, fair, balanced view of the matters with which they deal and must not be included unless they are relevant to the claims or comparisons being made.
+
+6.4 Information and claims about adverse reactions must reflect available evidence or be capable of substantiation by clinical experience. It must not be stated that a product has no adverse reactions, toxic hazards or risks of addiction or dependency. The word 'safe' must not be used without qualification.
+
+6.5 The word 'new' must not be used to describe any product or presentation which has been generally available, or any therapeutic indication which has been promoted, for more than twelve months in the UK.
+
+6.6 The medicines, products and activities of other pharmaceutical companies must not be disparaged.
+
+6.7 The health professions and the clinical and scientific opinions of health professionals must not be disparaged.`,
+    supplementary: `It should be borne in mind that claims in material must be capable of standing alone as regards accuracy, etc. In general, claims should not be qualified by the use of footnotes and the like.
+
+Clause 6.1 General
+The application of this clause is not limited to information or claims of a medical or scientific nature. It includes, among other things, information or claims relating to pricing and market share.
+
+Clause 6.1 Information, Claims and Comparisons
+The following are areas where particular care should be taken by companies:
+• claims for superior potency in relation to weight are generally meaningless and best avoided unless they can be linked with some practical advantage, for example, reduction in adverse reactions or cost of effective dosage
+• data derived from in vitro studies, studies in healthy volunteers and in animals must not be used in a way that misleads as to its significance. The extrapolation of such data to the clinical situation should only be made where there is data to show that it is of direct relevance and significance
+• absolute risk and relative risk. Referring only to relative risk, especially with regard to risk reduction, can make a medicine appear more effective than it actually is. In order to assess the clinical impact of an outcome, the reader also needs to know the absolute risk involved. In that regard, relative risk should never be referred to without also referring to the absolute risk. Absolute risk can be referred to in isolation
+• economic evaluation of medicines. Any claim involving the economic evaluation of a medicine must be borne out by the data available and not exaggerate its significance
+• emerging clinical or scientific opinions which have not been resolved in favour of one generally accepted viewpoint must be referred to in a balanced manner
+• hanging comparisons whereby a medicine is described as being better or stronger or suchlike without stating that with which it is compared must not be made
+• price comparisons as with any comparison, must be accurate, fair and must not mislead. Valid comparisons can only be made where like is compared with like
+• statistical information, claims and comparisons must have a sound statistical basis. Differences which do not reach statistical significance must not be presented in such a way as to mislead.
+
+Clause 6.3 Artwork, Illustrations, Graphs and Tables
+Care must be taken to ensure that artwork does not mislead as to the nature of a medicine or any claim or comparison and that it does not detract from any warnings or contraindications.
+
+Particular care should be taken with graphs and tables to ensure that they do not mislead, for example, by being incomplete or by the use of suppressed zeros or unusual scales.
+
+Clause 6.4 Use of the Word 'Safe'
+The restrictions on the word 'safe' apply equally to grammatical derivatives such as 'safety'. For example, 'demonstrated safety' or 'proven safety' are prohibited under this clause.`
+  },
+  "7": {
+    title: "Use of Quotations",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "Medium",
+    fullText: `7.1 Quotations from medical and scientific literature or from personal communications must be faithfully reproduced, accurately reflect the meaning and current views of the author and otherwise comply with the Code. The precise source of the quotation must be identified.
+
+7.2 Quotations relating to medicines taken from public broadcasts, for example, on radio and television, and from private occasions, such as medical conferences or symposia, must not be used without the formal permission of the speaker.`,
+    supplementary: `Clause 7.1 Quotations
+Any quotation chosen by a company for use in material must comply with the requirements of the Code itself. For example, to quote from a paper which stated that a certain medicine was 'safe and effective' would not be acceptable even if it was an accurate reflection of the meaning of the author of the paper, as it is prohibited under Clause 6.4 to state without qualification that a medicine is safe.
+
+Care should be taken in quoting from any study or the like to ensure that it does not mislead as to its overall significance.
+
+Quotations can only be adapted or modified in order to comply with the Code. In such circumstances, it must be clearly stated that the quotation has been amended.
+
+If there is any doubt as to the current view of an author, companies should check with the author prior to its use.`
+  },
+  "8": {
+    title: "Certification and Examination",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "High",
+    fullText: `8.1 Promotional material must not be issued unless its final form, to which no subsequent amendments will be made, has been certified by one person on behalf of the company in the manner provided for by this clause, subject to the provisions of the supplementary information to this clause where relevant. This person must be a registered medical practitioner or a pharmacist registered in the UK or alternatively, in the case of a product for dental use only, a UK registered dentist.
+
+The person certifying on behalf of the company must not be the person responsible for developing or drawing up the material.
+
+8.2 All events/meetings involving travel outside the UK, unless the company's only involvement is to support a speaker to present at the meeting, must be certified in advance as set out in Clause 8.1 or by an appropriately qualified person signatory (AQP signatory). That person does not need to be either a registered medical practitioner or a pharmacist registered in the UK.
+
+8.3 The following must be certified in advance in a manner similar to that provided for by Clause 8.1:
+• educational material for the public or patients issued by companies which relates to diseases or medicines but is not intended as promotion for those medicines
+• material relating to working with patient organisations as described in Clause 27 and its supplementary information
+• material relating to collaborative working as described in Clause 20 and its supplementary information
+• material and items for patient support whether provided directly to patients or to health professionals to be passed on to patients as described in Clauses 19.2, 26.3 and associated supplementary information
+• the written agreement for donations and grants, including where relevant internal company and service provider instructions as described in Clause 23 and its supplementary information
+• protocols relating to non-interventional studies.
+
+8.4 The names of those nominated as signatories as set out in Clauses 8.1 and 8.2, together with their qualifications, must be notified in advance to the Advertising Standards and Outreach Unit, Vigilance and Risk Management of Medicines Division of the Medicines and Healthcare products Regulatory Agency (MHRA), and to the Prescription Medicines Code of Practice Authority (PMCPA). Changes in the names of nominees must be promptly notified.
+
+8.5 The certificate for promotional material must certify that the signatory has examined the final form of the material to ensure that in their belief it is:
+• in accordance with the requirements of the relevant regulations relating to advertising and this Code
+• not inconsistent with the marketing authorisation and the summary of product characteristics
+• a fair and truthful presentation of the facts about the medicine.
+
+The certificate for material covered by Clause 8.3 above must certify that the signatory has examined the final form of the material to ensure that in their belief it complies with the Code.
+
+Material which is still in use must be recertified at intervals of no more than two years to ensure that it continues to conform with the relevant regulations relating to advertising and the Code.
+
+8.6 Companies must preserve certificates. Material in the form certified and information indicating the persons to whom it was addressed, the method of dissemination and the date of first dissemination must also be preserved.
+
+Companies must preserve certificates and the relevant accompanying information for not less than three years after the final use of the material or the date of the event/meeting and produce them on request from the MHRA or the PMCPA.`,
+    supplementary: `Clause 8.1 Certification
+All promotional material must be certified in this way, including audio and audiovisual material, promotional material on databases, interactive data systems and the internet and relevant representatives' briefing materials. Promotional aids must also be certified – although not strictly promotional material, they are used for a promotional purpose.
+
+Clause 8.1 Certifying Dynamic Content
+When certifying dynamic content such as websites, etc. care must be taken to ensure the dynamic content meets the requirements of the Code. Further guidance on certifying dynamic content is available from the PMCPA.
+
+Clause 8.2 Qualifications for those who Certify Events/Meetings Involving Travel Outside the UK
+In deciding whether someone other than a registered medical practitioner or a pharmacist registered in the UK is appropriately qualified to certify events/meetings involving travel outside the UK (AQP signatory), account should be taken of relevant experience both within and outside the industry, length of service and seniority. In addition, such a person must have an up-to-date and detailed knowledge of the Code.
+
+Clause 8.3 Examination of Other Material
+Material issued by companies which is not required to be certified under the Code should be examined by a signatory or an AQP, who needs not be a signatory, to ensure that it does not contravene the Code or the relevant statutory requirements.`
+  },
+  "9": {
+    title: "Training",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "Medium",
+    fullText: `9.1 All relevant personnel, including representatives, and members of staff, and others retained by way of contract, concerned in any way with the preparation or approval of material or activities covered by the Code must be fully conversant with the Code and the relevant laws and regulations.
+
+9.2 All personnel (and others retained by way of contract) must be fully conversant with pharmacovigilance requirements relevant to their work, and this must be documented.
+
+9.3 Representatives must be given adequate training and have sufficient scientific knowledge to enable them to provide full and accurate information about the medicines which they promote.
+
+9.4 Representatives must take an appropriate examination within their first year of employment as a representative and must pass it within two years of starting such employment. To be acceptable, an appropriate examination must have been accredited to at least Level 3 or its equivalent by an external awarding body recognised by Ofqual.
+
+An appropriate examination for medical representatives is one that requires a broad understanding of body systems, diseases and treatments, the development of new medicines and the structure and function of the NHS and of the pharmaceutical industry. Such an examination must be at the level of a Diploma (equivalent to at least 480 hours Total Qualification Time).
+
+An appropriate examination for generic sales representatives is one that requires a broad understanding of body systems and the structure and function of the NHS and of the pharmaceutical industry. Such an examination must be at the level of a Certificate (equivalent to at least 330 hours Total Qualification Time).`,
+    supplementary: `Clause 9.4 Accredited Examinations
+Representatives commencing such employment on or after 1 October 2014 must take an accredited examination. The unaccredited examination ceased on 31 December 2015.
+
+A candidate who has taken part of an ABPI examination who wishes to transfer to a new provider will have to take the whole of the new provider's examination.
+
+Clause 9.4 Information from Examination Provider
+A company must ensure that its examination provider would respond to requests for information from the PMCPA.
+
+Clause 9.4 Time Allowed to Pass an Examination
+Prior to passing an appropriate examination, representatives may be engaged in such employment for no more than two years, whether continuous or otherwise and irrespective of whether with one company or with more than one company. A representative cannot, for example, work eighteen months with one company and eighteen months with another and so on, thus avoiding an examination.
+
+In the event of extenuating circumstances, such as prolonged illness or no or inadequate opportunity to take an appropriate examination, the Chief Executive of the PMCPA may agree to the continued employment of a person as a representative past the end of the two year period, subject to the representative passing an appropriate examination within a reasonable time.`
+  },
+  "10": {
+    title: "Events/Meetings and Hospitality",
+    section: "Overarching Requirements (Clauses 1-10)",
+    risk: "High",
+    fullText: `10.1 Pharmaceutical companies may hold, sponsor or support delegates to attend a wide range of events/meetings, providing such events/meetings meet the requirements of the Code.
+
+Companies must not provide hospitality to health professionals, other relevant decision makers, etc. except in association with scientific meetings, promotional meetings, scientific congresses and other such meetings and training.
+
+The content and arrangements for any event or meeting must also, to the extent relevant to the particular event/meeting, fulfil the following criteria:
+• the event/meeting must have a clear educational content; it should be the programme that attracts delegates to attend and not the associated hospitality or venue
+• the content must be appropriate and relevant to attendees
+• the venue must be appropriate and conducive to the main purpose of the event/meeting; lavish, extravagant or deluxe venues must not be used
+• any associated subsistence (food and drink), accommodation and travel costs must be strictly limited to the main purpose of the event/meeting, must be of secondary consideration and must be appropriate and not out of proportion to the occasion
+• companies must not sponsor, support or organise entertainment (such as sporting or leisure activities, etc.)
+• any hospitality provided must not extend to an accompanying person unless that person qualifies as a proper delegate or participant at the meeting in their own right.
+
+10.2 No payment may be offered or paid to individuals to compensate merely for the time spent in attending events/meetings.
+
+10.3 Sponsorship of patient organisations (including individuals representing patient organisations to attend events/meetings) must have a written agreement in place setting out what has been agreed including, where possible, a breakdown of agreed costs.
+
+10.4 Where a company provides support to an individual health professional or other relevant decision maker to attend an event/meeting there must be a written agreement in place setting out what has been agreed, including the categories of cost such as registration fees, accommodation and/or travel.
+
+10.5 Attendees of company organised events/meetings may be provided with inexpensive pens, pencils and notepads when required for use at those events/meetings. They must not bear the name of any medicine or any information about medicines but may bear the name of the company providing them. No individual attendee should receive more than one pen or pencil or one notepad.
+
+The total cost to the donor company of all such items provided to an individual attending an event/meeting must not exceed £6, excluding VAT. The perceived value to the recipient must be similar.
+
+10.6 Pens/pencils and notepads provided in conference bags at independently organised meetings must not include the name of the donor company, the name of any medicine or any information about medicines.
+
+10.7 Quizzes which are intended to gauge attendees' understanding of the subject matter of a meeting are acceptable provided that such quizzes are non-promotional and genuine tests of skill or knowledge; they must respect the professional standing or otherwise of the audience and no prizes can be offered.
+
+The use of competitions, quizzes and suchlike are unacceptable methods of promotion.
+
+10.8 The cost of any subsistence (food and drink) provided must not exceed £75 per person, excluding VAT and gratuities.
+
+10.9 Payments may not be made to doctors, groups of doctors, or to other prescribers, either directly or indirectly, for rental for rooms to be used for events/meetings.
+
+10.10 When events/meetings are sponsored by pharmaceutical companies, that fact must be disclosed in all the material relating to the events/meetings and in any published proceedings.
+
+10.11 Companies must publicly disclose annually financial details of support of UK health professionals and other relevant decision makers in relation to attendance at events/meetings.
+
+10.12 Companies must publicly disclose annually financial details for contributions to costs related to events/meetings (sponsorship) paid to healthcare organisations, patient organisations or organisations managing an event/meeting on their behalf.`,
+    supplementary: `Clause 10.1 Events/Meetings and Hospitality
+In determining whether any event/meeting is acceptable or not, consideration must also be given to the educational programme, overall cost, facilities offered by the venue, nature of the audience, subsistence provided and the like.
+
+Clause 10.1 Types of Events/Meetings
+Events/meetings range from small lunchtime audiovisual presentations in a group practice; hospital meetings and events/meetings at postgraduate education centres; advisory board meetings; visits to research and manufacturing facilities; planning, training and investigator meetings for clinical trials and non-interventional studies; launch events/meetings for new products; management training courses; patient support group meetings; and satellite symposia through to large international events/meetings organised by independent bodies with sponsorship from pharmaceutical companies.
+
+The hospitality costs involved in events/meetings must not exceed that level which the recipients would normally adopt when paying for themselves.
+
+Companies should only offer or provide economy air travel to delegates attending events/meetings. Delegates may organise and pay at their own expense the genuine cost of an upgrade. For flights that are scheduled to take longer than six hours, companies may pay for an upgrade from economy to premium economy or similar.
+
+A useful criterion in determining whether the arrangements for any event/meeting are acceptable is to apply the question 'Would you and your company be willing to have these arrangements generally known?' The impression that is created by the arrangements for any event/meeting must always be kept in mind.
+
+Clause 10.1 Events/Meetings Held Outside the UK
+Events/meetings organised by pharmaceutical companies which involve UK health professionals at venues outside the UK are not necessarily unacceptable. There have, however, to be valid and cogent reasons for holding the event/meeting at such venues.
+
+Clause 10.1 Health Professionals' Standards of Conduct
+The General Medical Council (GMC) is the regulatory body for doctors. In its 'Good medical practice' guidance, the GMC advises that 'You must not allow any interests you have to affect, or be seen to affect the way you propose, provide or prescribe treatments, refer patients, or commission services' and 'You must not ask for or accept from patients, colleagues or others any incentive payments, gifts or hospitality that may affect or be seen to affect the way you propose, provide or prescribe treatments, refer or commission services for patients.'
+
+Clause 10.5 Pens/Pencils and Notepads
+Pens/pencils and notepads are the only items that can be provided to health professionals and other relevant decision makers for them to keep and then only at bona fide meetings. They cannot be provided, for example, by representatives when calling upon health professionals.
+
+Clause 10.8 Maximum Cost of Subsistence
+The maximum of £75 plus VAT and gratuities is appropriate only in very exceptional circumstances, such as a dinner at a residential meeting for senior consultants or a dinner at a learned society conference with substantial educational content. The cost of subsistence (food and drink) should normally be well below this figure.
+
+Clause 10.9 Payment of Room Rental
+This provision does not preclude the payment of room rental to postgraduate medical centres and the like. Payment of room rental to doctors or groups of doctors or to other prescribers is not permissible even if such payment is made to equipment funds or patients' comforts funds and the like or to charities or companies.`
+  },
+  "11": {
+    title: "Marketing Authorisation and Temporary Supply Authorisation",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "High",
+    fullText: `11.1 A medicine must not be promoted prior to the grant of the marketing authorisation which permits its sale or supply subject to the provisions of Clause 11.3 below.
+
+11.2 The promotion of a medicine must be in accordance with the terms of its marketing authorisation and must not be inconsistent with the particulars listed in its summary of product characteristics subject to the provisions of Clause 11.3 below.
+
+11.3 A medicine with a temporary supply authorisation must not be promoted unless it is part of a campaign that has been approved by the health ministers.`,
+    supplementary: `Clause 11.1 Conditional Marketing Authorisation
+If a medicine has been granted a conditional marketing authorisation then it can be promoted in accordance with the terms of that licence and is considered to meet the definition of a medicine. Material should clearly state at the outset that the medicine has a conditional marketing authorisation.
+
+Clause 11.1 Early Access to Medicines Scheme (EAMS)
+Medicines that are approved under the EAMS meet one of the following two conditions. Either the medicine does not have a marketing authorisation or the medicine has a marketing authorisation but no licence for the specific indication. Medicines or indications that are approved for EAMS must therefore not be promoted.
+
+Clause 11.1 Compassionate Use
+Companies may provide an unlicensed medicine or a medicine for use in an unlicensed indication on a compassionate use basis for those with an unmet medical need. If the medicine does not have a relevant marketing authorisation, then it cannot be promoted.
+
+Clause 11.1 Promotion at International Events/Meetings
+Promotion at international events/meetings held in the UK may, on occasion, pose certain problems with regard to medicines or indications for medicines which do not have a marketing authorisation in the UK although they are so authorised in another major developed country.
+
+The display and provision of promotional material for such medicines is permitted at international events/meetings in the UK provided that the following conditions are met:
+• the event/meeting must be truly international, of high scientific standing and with a significant proportion of the attendees from countries outside the UK in which the product is licensed
+• the medicine or indication must be relevant and proportional to the purpose of the event/meeting
+• promotional material for a medicine or indication that does not have a UK marketing authorisation must be clearly and prominently labelled to that effect
+• the names must be given of countries in which the medicine or indication is authorised which must include at least one major developed country; and it must be stated that registration conditions differ from country to country
+• the material is certified in accordance with Clause 8.
+
+Clause 11.2 Unauthorised Indications
+The promotion of indications not covered by the marketing authorisation for a medicine is prohibited.`
+  },
+  "12": {
+    title: "Prescribing Information and Other Obligatory Information",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "High",
+    fullText: `12.1 The prescribing information listed in Clause 12.2 must be provided in a clear and legible manner in all promotional material for a medicine except for abbreviated advertisements (see Clause 13). The prescribing information must form part of the promotional material and be positioned for ease of reference.
+
+i. In printed material, prescribing information must be provided within the promotional material either:
+• by inclusion as text, or
+• through a clear and prominent Quick Response (QR) code with instructions to scan it for the prescribing information.
+
+ii. In digital material accessed by a recipient on their own device (such as emails, advertisements in electronic journals, websites, etc.), the prescribing information must be provided within the promotional material either:
+• by inclusion as text, or
+• by way of a clear and prominent, direct, single click link.
+
+iii. In digital material shown to a recipient in person (such as electronic detail aids on a company device, face-to-face presentations, etc.), the prescribing information must be provided within the promotional material either:
+• by inclusion as text, or
+• through a clear and prominent QR code with instructions to scan it for the prescribing information, or
+• by way of a clear and prominent, direct, single click link which is accessed by the presenter.
+
+12.2 The prescribing information consists of the following:
+• the legal classification of the product (such as POM (prescription only medicine))
+• the cost (excluding VAT) of either a specified package of the medicine to which the advertisement relates, or a specified quantity or recommended daily dose
+• and:
+i. the name of the medicine (which may be either a brand name or a non-proprietary name)
+ii. a quantitative list of the active ingredients, using approved names where such exist
+iii. at least one authorised indication for use consistent with the summary of product characteristics
+iv. a succinct statement of the information in the summary of product characteristics relating to the dosage and method of use
+v. a succinct statement of common adverse reactions likely to be encountered in clinical practice, serious adverse reactions and precautions and contraindications
+vi. any warning issued by the Medicines Commission, the Commission on Human Medicines, the Committee on Safety of Medicines or the licensing authority
+vii. the number of the relevant marketing authorisation and the name and address of the holder of the authorisation
+viii. the date the prescribing information was drawn up or last revised.
+
+The summary of product characteristics may be provided instead of i–viii above.
+
+12.3 Where not immediately apparent, promotional material must include a clear prominent statement as to where the prescribing information can be found.
+
+12.4 The non-proprietary name of the medicine or a list of the active ingredients using approved names where such exist must appear immediately adjacent to the most prominent display of the brand name in bold type of a size such that a lower case 'x' is no less than 2mm in height.
+
+12.5 Promotional material other than advertisements in professional publications must include the date on which the promotional material was created or last revised.
+
+12.6 All promotional material must include the prominent statement 'Adverse events should be reported. Reporting forms and information can be found at [website address which links directly to the MHRA Yellow Card site]. Adverse events should also be reported to [relevant pharmaceutical company]'.
+
+12.7 When required by the licensing authority, all promotional material must clearly show an inverted black equilateral triangle to denote that additional monitoring is required in relation to adverse reactions. The symbol should always be black, and its size should normally be not less than 5mm per side.`,
+    supplementary: `Clause 12.1 Use of QR Codes and Links for Prescribing Information
+Scanning a QR code should directly access the up-to-date version of the prescribing information which can be updated remotely. The QR code should be of sufficient size and clarity so that it can be scanned easily and positioned for ease of reference.
+
+A QR code, or a link to prescribing information that is hosted on a website, should only be included when the user is reasonably expected to have internet access.
+
+Two separate personal devices should not be required to view promotional material and scan a QR code on that material.
+
+Clause 12.1 Provision of Prescribing Information
+Where prescribing information is included as text in promotional material presented to a recipient, either in person or remotely, it must be of sufficient duration so that it is easily readable.
+
+Clause 12.1 Multiple Prescribing Information
+Where more than one medicine is being advertised, then the prescribing information for each medicine must be provided.
+
+Clause 12.1 Prescribing Information and Summaries of Product Characteristics
+Each promotional item for a medicine must be able to stand alone. For example, when a promotional letter on a medicine is sent in the same envelope as a brochure about the same medicine, each item has to include the prescribing information.
+
+Clause 12.1 Legibility of Prescribing Information
+The prescribing information is the essential information which must be provided in promotional material. It follows therefore, that the information must be given in a clear and legible manner which assists readability. The prescribing information must be positioned for ease of reference and must not be presented in a manner such that the reader has to turn the material round in order to read it.
+
+Clause 12.4 Non-Proprietary Name
+'Immediately adjacent to…' means immediately before, after, above or below.
+
+Clause 12.6 Adverse Event Reporting
+A telephone number or email address for the relevant department of the company may be included. Text is more likely to be deemed to be prominent if it is presented in a larger type size than that used for the prescribing information.
+
+Clause 12.7 Black Triangle Symbol
+The black triangle symbol is also required on summaries of product characteristics and on package leaflets.`
+  },
+  "13": {
+    title: "Abbreviated Advertisements",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "Medium",
+    fullText: `13.1 Abbreviated advertisements are exempt from the requirement to include prescribing information for the advertised medicine, provided that they are limited in size and content as set out in this clause.
+
+13.2 Abbreviated advertisements may only appear in professional publications, i.e. publications sent or delivered wholly or mainly to members of the health professions and/or other relevant decision makers. A loose insert in such a publication cannot be an abbreviated advertisement.
+
+Abbreviated advertisements may contain only the information specified in Clauses 13.4, 13.5, 13.6, 13.7 and 13.8.
+
+Abbreviated advertisements are not permitted in audiovisual material or in interactive data systems or on the internet, including journals on the internet.
+
+13.3 Abbreviated advertisements must be no larger than 420 square centimetres in size.
+
+13.4 Abbreviated advertisements must contain the following information and no more:
+• the name of the medicine
+• the approved name(s) if the medicine has a brand name
+• at least one authorised indication consistent with the summary of product characteristics
+• the legal classification of the product
+• any warning issued by the Medicines Commission, the Commission on Human Medicines, the Committee on Safety of Medicines or the licensing authority which is required to be included in advertisements
+• the name and address of the marketing authorisation holder or the name and address of the part of the business responsible for the medicine's sale or supply
+• the statement: 'Information about this product, including adverse reactions, precautions, contraindications and method of use can be found at [the address of the website referred to below]' and state that prescribers are recommended to consult the summary of product characteristics before prescribing.
+
+13.5 The non-proprietary name of the medicine or a list of the active ingredients using approved names where such exist must appear immediately adjacent to the most prominent display of the brand name in bold type of a size such that a lower case 'x' is no less than 2mm in height.
+
+13.6 Abbreviated advertisements must include the prominent statement 'Adverse events should be reported. Reporting forms and information can be found at [website address which links directly to the MHRA Yellow Card site]. Adverse events should also be reported to [relevant pharmaceutical company]'.
+
+13.7 When required by the licensing authority, abbreviated advertisements must clearly show an inverted black equilateral triangle to denote that additional monitoring is required in relation to adverse reactions.
+
+13.8 Abbreviated advertisements may contain a concise statement consistent with the summary of product characteristics, giving the reason why the medicine is recommended for the indication or indications given.
+
+13.9 Marketing authorisation numbers and references must not be included in abbreviated advertisements.`,
+    supplementary: `Clause 13.2 Professional Publications
+Abbreviated advertisements are largely restricted to journals and other such professional publications sent or delivered wholly or mainly to members of the health professions, etc.
+
+A promotional mailing or leavepiece cannot be an abbreviated advertisement and an abbreviated advertisement cannot appear as part of another promotional item.
+
+The prescribing information must be made available for any advertisement for a medicine appearing on audiovisual material or in an interactive data system or on the internet, including online journals, as such advertisements cannot be deemed abbreviated advertisements.
+
+Clauses 13.4, 13.5, 13.6, 13.7, 13.8 and 13.9 Permitted Information
+The contents of abbreviated advertisements are restricted as set out and the following information should not therefore be included in abbreviated advertisements:
+• dosage particulars
+• details of pack sizes
+• cost.
+
+There may be exceptions to the above if the information provided, for example, the cost of the medicine or the frequency of its dosage, is given as the reason why the medicine is recommended for the indication or indications referred to in the advertisement.
+
+Artwork used in abbreviated advertisements must not convey any information about a medicine which is additional to that permitted.`
+  },
+  "14": {
+    title: "Information, Claims and Comparisons",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "High",
+    fullText: `Clauses 6 and 18 may also be relevant.
+
+14.1 A comparison is only permitted in promotional material if:
+• it is not misleading
+• medicines or services for the same needs or intended for the same purpose are compared
+• one or more material, relevant, substantiable and representative features are compared
+• no confusion is created between the medicine advertised and that of a competitor or between the advertiser's trademarks, brand names, other distinguishing marks and those of a competitor
+• the trademarks, brand names, other distinguishing marks, medicines, services, activities or circumstances of a competitor are not discredited or denigrated
+• no unfair advantage is taken of the reputation of a trademark, brand name or other distinguishing marks of a competitor
+• medicines or services are not presented as imitations or replicas of goods or services bearing a competitor's trademark or brand name.
+
+14.2 When promotional material refers to published studies, clear references must be given.
+
+14.3 When promotional material refers to data on file, the relevant part of that data must be provided as soon as possible, and certainly within ten working days, in response to a request from a health professional or other relevant decision maker.
+
+14.4 Promotion must encourage the rational use of a medicine by presenting it objectively and without exaggerating its properties. Exaggerated or all-embracing claims must not be made and superlatives must not be used except for those limited circumstances where they relate to a clear fact about a medicine. Claims should not imply that a medicine or an active ingredient has some special merit, quality or property unless this can be substantiated.
+
+14.5 None of the individual screens or pages, etc. of a multi screen/page advertisement must be false or misleading when read in isolation.`,
+    supplementary: `Clause 14.1 Comparisons
+The Code does not preclude the use of other companies' brand names when making comparisons.
+
+Comparisons with other products are usually made to show an advantage of the advertised product over its comparator. Provided that such critical references to another company's products are accurate, balanced, fair, etc. and can be substantiated, they are acceptable under the Code.
+
+Clause 14.2 References
+When references are given, their relevance must be clear; where there are a number of references, the relevance of each must be clear. For example, in a brochure, each reference should be clearly related to the information it supports.
+
+Clause 14.3 Data on File
+Data on file should be supplied quickly when requested as set out in Clause 14.3. Data on file requests made through medical information or similar departments should be responded to in the same way.
+
+Clause 14.4 Exaggeration and All-Embracing Claims
+Exaggerated and all-embracing claims must not be made. The word 'unique' is frequently misused. A claim that a product is unique is accepted only if the product is the only one of its type or if a characteristic of the product can be shown to be unique. The term 'unique' applies to an identifiable substance or a defined mixture of substances and not to a characteristic which can be found in substances of the same class.
+
+Superlatives are not permitted except for those limited circumstances where they relate to a clear fact about a medicine. For example, it would be acceptable to describe a medicine as being 'the only medicine of its type available as an oral solution'.`
+  },
+  "15": {
+    title: "High Standards, Format and Suitability",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "Medium",
+    fullText: `15.1 Promotional material must not imitate the devices, copy, slogans or general layout adopted by other companies in a way that is likely to mislead or confuse.
+
+15.2 Promotional material must not include any reference to the Commission on Human Medicines, the Medicines and Healthcare products Regulatory Agency (MHRA) or the licensing authority, unless this is specifically required by the licensing authority.
+
+15.3 Reproductions of official documents must not be used for promotional purposes unless permission has been given in writing by the appropriate body.
+
+15.4 Postcards, other exposed mailings, envelopes or wrappers must not carry matter which might be regarded as advertising to the public, contrary to Clause 26.1.
+
+15.5 The telephone, text messages, email, faxes, automated calling systems and other digital communications must not be used for promotional purposes, except with the prior permission of the recipient.
+
+15.6 Promotional material and activities must not be disguised.`,
+    supplementary: `Clause 15.6 Disguised Promotional Material
+Promotional material sent in the guise of personal communications is inappropriate. Promotional material must not imply that the contents are non-promotional, for example, that the contents provide information relating to safety. The identity of the responsible pharmaceutical company must be obvious.
+
+Clause 15.5 Prior Permission
+Specific prior permission must be obtained before using telephone, text messages, email, faxes, automated calling systems and other digital communications for promotional purposes.`
+  },
+  "16": {
+    title: "Material and Distribution",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "Medium",
+    fullText: `16.1 All material relating to medicines and their uses which is included in internet sites must comply with all relevant requirements of the Code.
+
+16.2 Restraint must be exercised on the frequency of distribution of promotional material and on the amount so distributed.
+
+16.3 Mailing lists and other distribution lists must be kept up to date. Requests to be removed from mailing lists must be complied with promptly. Particular care must be taken about the distribution of material on specialised subjects.
+
+16.4 Material relating to a medicine must not be issued to the public unless it can reasonably be assumed that the recipient is able to obtain the medicine.
+
+16.5 Journals reprints must have the prescribing information and adverse event reporting statement provided either within or as a document accompanying the reprint.`,
+    supplementary: `Clause 16.1 Internet
+Information about prescription only medicines placed on the internet and intended for health professionals and other relevant decision makers should be on an access controlled website.
+
+Information about prescription only medicines which can be accessed by the public must comply with Clause 26.
+
+Clause 16.5 Reprints
+When providing a reprint of an article about a medicine, it must be accompanied by prescribing information and adverse event reporting information.`
+  },
+  "17": {
+    title: "Representatives",
+    section: "Promotion to HCPs (Clauses 11-17)",
+    risk: "Medium",
+    fullText: `17.1 Representatives must be given adequate training and have sufficient scientific knowledge to enable them to provide full and accurate information about the medicines which they promote.
+
+17.2 Representatives must not employ any inducement or subterfuge to gain an interview. No fee should be paid or offered for the grant of an interview.
+
+17.3 Representatives must ensure that the frequency, timing and duration of calls on health professionals and other relevant decision makers in hospitals, the NHS and other organisations, together with the manner in which they are made, do not cause inconvenience. The wishes of individuals on whom representatives want to call and the arrangements in force at any particular establishment must be observed.
+
+17.4 In an interview, or when seeking an appointment for one, representatives must at the outset take reasonable steps to ensure that they do not mislead as to their identity or that of the company they represent.
+
+17.5 Representatives must, without delay, forward any information which they receive in relation to the use of their company's medicines, particularly reports of adverse reactions, to the scientific service referred to in Clause 4.1.
+
+17.6 Representatives must be paid a fixed, basic salary and any addition proportional to sales of medicines must not constitute an undue proportion of their remuneration.
+
+17.7 Representatives must provide, or have available to provide if requested, a copy of the summary of product characteristics for each medicine which they are to promote.
+
+17.8 Representatives' briefing material must comply with the relevant requirements of the Code and, in particular, is subject to the certification requirements of Clause 8.
+
+Briefing material must not advocate, either directly or indirectly, any course of action which would be likely to lead to a breach of the Code. Companies must prepare detailed briefing material for medical representatives on the technical aspects of each medicine which they will promote. A copy of such material must be made available to the Medicines Healthcare products Regulatory Agency (MHRA) and the PMCPA on request.`,
+    supplementary: `Clause 17 Representatives
+All provisions in the Code relating to the need for accuracy, balance, fairness, good taste, etc. apply equally to oral representations as well as to printed and electronic material. Representatives must not make claims or comparisons which are in any way inaccurate, misleading, disparaging, in poor taste, etc., or which are outside the terms of the marketing authorisation for the medicine or are inconsistent with the summary of product characteristics. Indications for which the medicine does not have a marketing authorisation must not be promoted.
+
+Clause 17 Contract Representatives
+Companies employing or using contract representatives are responsible for their conduct and must ensure that they comply with the provisions of this and all other relevant clauses in the Code, and in particular the training requirements under Clause 9.
+
+Clause 17.2 Hospitality and Payments for Events/Meetings
+Events/meetings organised for groups of doctors, other health professionals and/or other relevant decision makers which are wholly or mainly of a social or sporting nature are unacceptable.
+
+Representatives organising events/meetings are permitted to provide appropriate hospitality and/or to meet any reasonable, actual costs which may have been incurred.
+
+Donations instead of hospitality are unacceptable as they are inducements for the purpose of holding an event/meeting.
+
+Clause 17.2 Items Delivered by Representatives
+Reply paid cards which refer to representatives delivering items to health professionals or other relevant decision makers should explain that there is no obligation to grant the representative an interview when the items are delivered.`
+  },
+  "18": {
+    title: "Information, Claims and Comparisons",
+    section: "Interactions with HCPs (Clauses 18-22)",
+    risk: "High",
+    fullText: `Clauses 6 and 14 may also be relevant.
+
+18.1 Upon reasonable request, a company must promptly provide health professionals and other relevant decision makers with accurate and relevant information about the medicines which the company markets.
+
+18.2 Substantiation for any information, claim or comparison must be provided as soon as possible, and certainly within ten working days, at the request of health professionals or other relevant decision makers. The validity of indications approved in the marketing authorisation can be substantiated by provision of the summary of product characteristics.`,
+    supplementary: null
+  },
+  "19": {
+    title: "Prohibition on Inducements and Inappropriate Payments and the Provision of Items to Health Professionals and Other Relevant Decision Makers",
+    section: "Interactions with HCPs (Clauses 18-22)",
+    risk: "High",
+    fullText: `19.1 No gift, pecuniary advantage or benefit may be supplied, offered or promised to health professionals or to other relevant decision makers in connection with the promotion of medicines or as an inducement to prescribe, supply, administer, recommend, buy or sell any medicine, subject to the provisions of Clauses 10.5 and 19.2.
+
+19.2 Health professionals may be provided with materials and items for patient support to be passed on to patients, the details of which must be appropriately documented and certified in advance as required by Clause 8.3.
+
+Any item provided must be inexpensive and directly benefit patient care. It may bear the name of the company providing it but must not be product branded, unless the name of the medicine is essential for the correct use of the item by the patient. Items must not be given out from exhibition stands. They must not be given to administrative staff unless they are to be passed on to a health professional.`,
+    supplementary: `Clause 19.1 Health Professionals' Standards of Conduct
+For information on health professionals' standards of conduct refer to the supplementary information to Clause 10.1.
+
+Clause 19.1 Payments to Contracted Individuals
+Any payment to an individual for an activity that is ruled in breach of Clause 24 and/or Clause 25.4 is likely to be viewed as an unacceptable payment and thus in breach of Clause 19.1.
+
+Clause 19.1 Terms of Trade
+Measures or trade practices relating to prices, margins and discounts which were in regular use by a significant proportion of the pharmaceutical industry on 1 January 1993 are outside the scope of the Code and are excluded from the provisions of this clause.
+
+Schemes which enable health professionals to obtain personal benefits, for example gift vouchers for high street stores, in relation to the purchase of medicines are unacceptable even if they are presented as alternatives to financial discounts.
+
+Clause 19.1 Package Deals
+Clause 19.1 does not prevent the offer of package deals which are commercial arrangements whereby the purchase of a particular medicine is linked to the provision of certain associated benefits as part of the purchase price, such as apparatus for administration of the medicine, the provision of training on its use or the services of a health professional to administer it.
+
+Clause 19.1 Promotional Aids
+A promotional aid is defined as a non-monetary item given for a promotional purpose. Promotional aids may be given to health professionals and other relevant decision makers only in accordance with Clause 10.5.
+
+Items for the personal benefit of health professionals or other relevant decision makers must not be offered or provided.
+
+Coffee mugs, stationery, computer accessories, diaries, calendars and the like and items for use in the home or car are not acceptable. Items for use with patients in the clinic, surgery or treatment room, etc., such as surgical gloves, nail brushes, tongue depressors, tissues and the like, are also not acceptable. Toys and puzzles intended for children to play with while waiting must not be provided.
+
+Clause 19.1 Textbooks
+Textbooks must not be given to individual health professionals or other relevant decision makers as promotional aids. In appropriate circumstances, independently produced medical/educational publications such as textbooks could be given for health professionals and other relevant decision makers to use in accordance with Clause 23.1, Donations and Grants, but they must not be given to individuals.
+
+Clause 19.2 Items for Patient Support
+An 'inexpensive' item for patient support means one that has cost the donor company no more than £15, excluding VAT. The perceived value to the health professional and the patient must be similar.`
+  },
+  "20": {
+    title: "Collaborative Working with Organisations",
+    section: "Interactions with HCPs (Clauses 18-22)",
+    risk: "High",
+    fullText: `20.1 Collaborative working which either enhances patient care or is for the benefit of patients or alternatively benefits the NHS and, as a minimum, maintains patient care is acceptable providing it is carried out in a manner compatible with the Code. Collaborative working is generally between one or more pharmaceutical companies, healthcare organisations and other organisations. Joint working is a limited form of collaborative working as set out in Clause 20.4.
+
+20.2 Collaborative working, including its implementation, must have and be able to demonstrate the pooling of skills, experience and/or resources from all of the parties involved for the joint development and implementation of patient and/or healthcare centred projects. There must be a shared commitment to successful delivery from all parties, and each party must make a significant contribution.
+
+20.3 In addition to Clause 20.2, collaborative working must:
+• enhance patient care or be for the benefit of patients, or alternatively benefit the NHS and, as a minimum, maintain patient care
+• not constitute an inducement to health professionals or other relevant decision makers to prescribe, supply, recommend, buy or sell a medicine
+• be carried out in an open and transparent manner
+• be prospective in nature
+• be documented with a formal written agreement which is kept on record
+• have a summary of the collaborative working agreement publicly available before arrangements are implemented.
+
+20.4 Joint working with NHS organisations. Joint working is a specific form of collaborative working which involves one or more pharmaceutical companies and one or more NHS organisations working together with additional requirements.`,
+    supplementary: `Clause 20.2 Collaborative Working
+Collaborative working involves pharmaceutical companies working with one or more external parties to deliver initiatives which are for the benefit of patients and the NHS.
+
+The essence of collaborative working is that the parties involved, including any pharmaceutical company, pool their skills, experience and/or resources for the joint development and implementation of patient centred projects and shared objectives in which all the parties make significant contributions.
+
+Clause 20.3 Written Agreements
+The collaborative working written agreement should include:
+• names of the parties involved and their respective roles
+• the objectives
+• the type of activity and the nature of each party's contribution
+• the timeframe
+• the amount of funding and/or a description of the non-financial contribution
+• a statement that all parties are aware that the collaboration must be clearly acknowledged and apparent from the start
+• the signatories to the agreement
+• the date of the agreement.`
+  },
+  "21": {
+    title: "Provision of Medicines and Samples",
+    section: "Interactions with HCPs (Clauses 18-22)",
+    risk: "Medium",
+    fullText: `21.1 The only medicines that can be supplied by a company to a health professional free of charge, other than those supplied on a named-patient basis or in connection with a clinical trial, are samples of that company's medicines.
+
+21.2 Samples may only be provided to health professionals qualified to prescribe that medicine, and must only be provided in response to a written request which has been signed and dated.
+
+21.3 The number of samples of a particular medicine that may be supplied in a year to an individual health professional is limited to ten or to less than ten if so decided by the company.
+
+21.4 Every sample must be marked 'free medical sample – not for resale' or similar, and must be accompanied by the summary of product characteristics.
+
+21.5 Samples must not be provided as an inducement to prescribe.
+
+21.6 Samples must be handled and stored so as to maintain their quality.`,
+    supplementary: `Clause 21.2 Samples
+A sample of a medicine may only be provided to a health professional qualified to prescribe that particular medicine.
+
+Clause 21.3 Number of Samples
+The limit of ten samples in a year applies regardless of the number of presentations of the medicine.
+
+Clause 21.5 Inducement
+Samples must not be provided as an inducement to prescribe, supply, administer, recommend, buy or sell any medicine.`
+  },
+  "22": {
+    title: "Non-Interventional Studies of Marketed Medicines",
+    section: "Interactions with HCPs (Clauses 18-22)",
+    risk: "High",
+    fullText: `22.1 Non-interventional studies that are prospective in nature and involve the collection of patient data must be conducted for a scientific purpose. They must comply with the following criteria:
+• there must be a written study plan (observational plan/protocol) and written contracts between the health professionals and/or the healthcare organisations, institutes, academic faculties, etc. where the study will take place and the pharmaceutical company sponsoring the study, which specify the nature of the services to be provided and the payment for those services
+• in countries where ethics committees are prepared to review such studies, the study protocol must be submitted to the ethics committee for review
+• any remuneration must be reasonable and reflect the fair market value of the work
+• the study must not constitute an inducement to prescribe, supply, administer, recommend, buy or sell any medicine
+• the company's scientific service must certify the protocol and supervise the conduct of the study
+• the study results must be analysed and summaries made available within a reasonable period of time to the company's scientific service, which shall maintain records of such reports; the summary report should be sent to health professionals who participated in the study
+• representatives may only be involved in an administrative capacity and such involvement must be supervised by the company's scientific service which will also ensure that the representatives are adequately trained for the role; such involvement must not be linked to the promotion of any medicine.
+
+22.2 To the extent applicable, companies are encouraged to comply with Clause 22.1 for all other types of non-interventional studies, including epidemiological studies and registries and other studies that are retrospective in nature.
+
+22.3 Companies must publish the summary details and results of non-interventional studies of marketed medicines in a manner consistent with their parallel obligations with respect to clinical trials, as set out in Clause 4.6.`,
+    supplementary: `Clause 22 Other Studies
+All non-interventional studies, including epidemiological studies and registries and other studies that are retrospective in nature are subject to Clause 24.3.`
+  },
+  "23": {
+    title: "Donations and Grants",
+    section: "Interactions with Organisations (Clauses 23-25)",
+    risk: "High",
+    fullText: `23.1 Donations and grants (including educational grants), whether financial, non-financial or a benefit-in-kind, may be made to institutions, organisations, associations, patient organisations and the like provided they:
+• are made for the purpose of supporting healthcare, research or education
+• are documented and records are kept by the company
+• do not constitute an inducement to prescribe, supply, administer, recommend, buy or sell any medicine.
+
+23.2 Donations and grants must have a written agreement in place setting out what has been agreed.
+
+23.3 Donations and grants to individuals are prohibited.`,
+    supplementary: `Clause 23.1 Donations and Grants
+The definition of donations and grants is set out in Clause 1.5.
+
+Donations and grants must be made for the purpose of supporting healthcare, scientific research or education.
+
+Clause 23.2 Written Agreements
+The written agreement for donations and grants to other organisations should include:
+• description of the donation or grant
+• objective of the donation or grant
+• the names of the organisations/parties involved and their respective roles
+• the type of activity and the nature of the company's contribution
+• the time frame
+• the amount of funding and/or a description of indirect/non-financial, in-kind donation
+• a statement that all parties are fully aware that the donation or grant must be clearly acknowledged and apparent from the start
+• the signatories to the agreement
+• the date of the agreement.
+
+Clause 23 Switch and Therapy Review Programmes
+Clauses 19.1 and 23.1 prohibit switch services paid for or facilitated directly or indirectly by a pharmaceutical company whereby a patient's medicine is simply changed to another. For example, it would be unacceptable if patients on medicine A were changed to medicine B, without any clinical assessment, at the expense of a pharmaceutical company promoting either or both medicines.
+
+A therapeutic review which aims to ensure that patients receive optimal treatment following a clinical assessment is a legitimate activity for a pharmaceutical company to support and/or assist.`
+  },
+  "24": {
+    title: "Contracted Services",
+    section: "Interactions with Organisations (Clauses 23-25)",
+    risk: "High",
+    fullText: `24.1 Health professionals, other relevant decision makers or their employers on their behalf, healthcare organisations, patient organisations, individuals representing patient organisations, and members of the public, including patients and journalists, may be used as consultants and advisors, whether in groups or individually, for services such as speaking at and chairing meetings, involvement in medical/scientific studies, clinical trials or training services, writing articles and/or publications, participation at advisory board meetings, and participation in market research where such participation may involve remuneration and/or hospitality.
+
+24.2 The arrangements which cover genuine consultancy or other services must, to the extent relevant to the particular arrangement, fulfil all the following criteria:
+• a written contract or agreement must be agreed in advance of the commencement of the services which specifies the nature of the services to be provided and the basis for payment of those services
+• a legitimate need for the services must be clearly identified and documented in advance of requesting the services
+• the criteria for selection must be directly related to the identified need
+• the number of contracted individuals and/or organisations retained and the extent of the service must not be greater than the number reasonably necessary to achieve the identified need
+• the contracting company must maintain records concerning, and make appropriate use of, the services provided
+• the hiring of the contracted party to provide the relevant service must not be an inducement to prescribe, supply, administer, recommend, buy or sell any medicine
+• the remuneration for the services must be reasonable and reflect the fair market value of the services provided.
+
+24.3 Contracts between companies and health professionals, other relevant decision makers or their employers on their behalf, healthcare organisations, patient organisations, individuals representing patient organisations, and members of the public, including patients and journalists under which they provide any type of service (not otherwise covered by the Code) to companies are allowed providing such services:
+• are provided for the purpose of supporting healthcare, research or education; and
+• do not constitute an inducement to recommend and/or, prescribe, purchase, supply, sell or administer a specific medicine.
+
+24.4 Pharmaceutical companies must publicly disclose annually details of the fees and expenses paid to UK individuals, organisations, etc. for contracted services.
+
+24.5 In addition to the information required to be made public by Clause 24.4, companies must publicly disclose annually details of payments made to health professionals and other relevant decision makers for market research using contracted individuals.
+
+24.6 Disclosure of transfers of value in relation to contracted services must be carried out in accordance with Clauses 28, 29, 30 and 31.`,
+    supplementary: `Clause 24.1 Contracted Services with Members of the Public, Including Patients and Journalists
+Only certain services provided by members of the public, including patients and journalists, are covered by the Code; others are clearly outside the scope of the Code. The services covered by the Code generally relate to healthcare, disease or medicine.
+
+Clause 24.1 Contracted Individuals
+The relevant provisions of Clause 10 apply to contracted individuals' attendance at events/meetings.
+
+Clause 24.2 Legitimate Need
+A legitimate need must exist before engaging a consultant. This means that consultants should not be hired to attend events/meetings that are primarily social or promotional.
+
+Clause 24.2 Selection Criteria
+Selection criteria must be directly related to the identified need and the persons responsible for selection must have the expertise necessary to evaluate whether the particular contracted individuals meet those criteria.
+
+Clause 24.2 Number Retained
+The number of contracted individuals retained and the extent of the service must not be greater than the number reasonably necessary to achieve the identified need. Companies should be able to justify the number of consultants engaged.`
+  },
+  "25": {
+    title: "Relationships with Health Professionals, Other Relevant Decision Makers, Healthcare Organisations and Patient Organisations",
+    section: "Interactions with Organisations (Clauses 23-25)",
+    risk: "High",
+    fullText: `25.1 No company may require that it be the sole funder or sponsor of a healthcare organisation or patient organisation or any of its programmes.
+
+25.2 A company must not make public use of a healthcare organisation or patient organisation's logo and/or proprietary material without the organisation's written agreement. In seeking such permission, the specific purpose and the way in which the logo and/or proprietary material will be used must be clearly stated.
+
+25.3 Companies must ensure that all sponsorship is clearly acknowledged from the outset. The wording of the declaration of sponsorship must be unambiguous and accurately reflect the extent of the company's involvement and influence over the material.
+
+25.4 Interactions with individuals must be professional and appropriate, must take place in an appropriate location and environment and must not include any element that is social, recreational or entertainment in nature.`,
+    supplementary: `Clause 25.1 Sole Funder
+A company must not require that it be the sole funder or sponsor of a healthcare organisation or patient organisation or any of its programmes. However, this clause does not prevent a company from being the sole funder or sponsor if that is the choice of the healthcare organisation or patient organisation.
+
+Clause 25.3 Declaration of Sponsorship
+The declaration of sponsorship must be sufficiently prominent to ensure that readers or viewers are aware of it at the outset.
+
+Clause 25.4 Interactions with Individuals
+Interactions with health professionals and other relevant decision makers should always be professional and appropriate.`
+  },
+  "26": {
+    title: "Relations with the Public, Including Patients and Journalists",
+    section: "Public Relations (Clauses 26-27)",
+    risk: "High",
+    fullText: `26.1 Prescription only medicines must not be advertised to the public.
+
+26.2 Information about prescription only medicines which is made available either directly or indirectly to the public must be factual, balanced, not misleading and must not raise unfounded hopes of successful treatment or be likely to lead to requests for a specific prescription only medicine.
+
+26.3 Information may be provided to the public provided the information is factual, balanced and presented in such a way as to not mislead and to promote rational use.
+
+26.4 Information or educational material provided or sponsored by a pharmaceutical company and made available directly to the public which refers to a prescription only medicine (but is not intended as promotion for that medicine) must include the following statements:
+• 'If you get any side effects, talk to your doctor, pharmacist or nurse. This includes any possible side effects not listed in the package leaflet. You can also report side effects directly via the [MHRA Yellow Card website]. By reporting side effects you can help provide more information on the safety of this medicine.'
+• 'Ask your doctor if you have any questions or if there is anything you do not understand'
+• 'This medicine has been prescribed for [you/name of patient]. Never give it to other people'.
+
+26.5 A pharmaceutical company must not provide advice on personal medical matters to individual members of the public requesting it.`,
+    supplementary: `Clause 26.1 Advertising Prescription Only Medicines to the Public
+The advertising of prescription only medicines to the public is prohibited by the Code. This prohibition is also set out in the relevant regulations.
+
+Clause 26.2 MHRA Guidance
+The MHRA Blue Guide states that the public should not need to access non-UK websites or non-UK parts of websites to obtain basic information about a company's products, such as package leaflets, summaries of product characteristics, public assessment reports and other non-promotional material.
+
+Clause 26.2 Financial Information
+Information made available in order to inform shareholders, the Stock Exchange and the like by way of annual reports and announcements, etc. may relate to both existing medicines and those not yet marketed. Such information must be non-promotional, accurate, presented in a factual and balanced way and not misleading.
+
+Clause 26.2 Information to Current or Prospective Employees
+Information about pharmaceutical companies provided to current or prospective employees may relate to both existing medicines and those not yet marketed. Such information must be factual and presented in a balanced way.
+
+Clause 26.3 Items for Patient Support
+An 'inexpensive' item for patient support means one that has cost the donor company no more than £15, excluding VAT. Such items may bear the name of a medicine and/or information about medicines only if such detail is essential for the proper use of the item by patients.
+
+Clause 26.5 Requests for Information or Advice on Personal Medical Matters
+This clause prohibits the provision of advice on personal medical matters to individual members of the public requesting it. This is to ensure that companies do not intervene in the patient/doctor or patient/prescriber relationship.
+
+Pharmaceutical companies can provide information appropriate to support the use of medicines and enhance patient welfare. Emergency advice, for example, action needed in the event of an overdose, can be provided.`
+  },
+  "27": {
+    title: "Relationships with Patient Organisations",
+    section: "Public Relations (Clauses 26-27)",
+    risk: "High",
+    fullText: `27.1 Pharmaceutical companies that provide financial support or significant indirect/non-financial support to patient organisations must have in place a written agreement. Each party must retain a signed copy and make it available to the PMCPA upon request.
+
+27.2 The written agreement must, as a minimum, include the following elements:
+• the name of the patient organisation
+• the objectives of the support
+• a description of significant indirect/non-financial support and the estimated monetary value of that support
+• the total amount of the financial support
+• details of any written agreements with individual patient group members
+• a clause stipulating that the patient organisation must declare the support on the patient organisation's website.
+
+27.3 The purpose of information supplied to a patient organisation must be made clear.
+
+27.4 At the request of patient organisations, companies may contribute to the drafting of patient organisation materials from a fair and balanced and scientific perspective.
+
+27.5 A pharmaceutical company must never require that it be the sole funder of a patient organisation or any of its programmes.
+
+27.6 A pharmaceutical company must never seek to influence the text of patient organisation material it is supporting in a manner favourable to its own commercial interests.
+
+27.7 A pharmaceutical company must not require that it be the sole funder of a patient organisation member to undertake contracted services for that pharmaceutical company.`,
+    supplementary: `Clause 27.2 Written Agreement
+The written agreement must state the nature of the support. This includes any financial support and any significant indirect/non-financial support.
+
+The written agreement must not allow either party to require the other to act against the terms of the Code.
+
+Clause 27.3 Purpose of Materials and Activities
+Companies should take into account the purpose of materials and/or activities. The purpose of information supplied to a patient organisation must be made clear. For example, there is a difference between providing information to be supplied to the members of a patient organisation and providing background information to enable a patient organisation to respond to a health technology assessment or similar.
+
+Clause 27.4 Contributing to Patient Organisation Material
+At the request of patient organisations, companies may contribute to the drafting of patient organisation materials from a fair and balanced and scientific perspective.`
+  },
+  "28": {
+    title: "Annual Disclosure of Transfers of Value to Health Professionals, Other Relevant Decision Makers and Healthcare Organisations",
+    section: "Disclosure Requirements (Clauses 28-31)",
+    risk: "High",
+    fullText: `28.1 Companies must publicly disclose certain transfers of value made directly or indirectly to health professionals, other relevant decision makers and healthcare organisations located in Europe.
+
+The transfers of value to be disclosed are those:
+• in relation to attendance at events/meetings for individual health professionals and other relevant decision makers (registration fees, travel and accommodation) provided through Clause 10
+• in relation to fees and expenses for the provision of contracted services by individual health professionals and other relevant decision makers, whether provided directly or through a healthcare organisation, provided through Clause 24
+• in relation to sponsorship provided to healthcare organisations, institutions and other organisations (contributions to costs related to events)
+• in relation to donations and grants to healthcare organisations (and other non-patient organisations), institutions and other organisations provided through Clause 23.
+
+28.2 Disclosure must be made annually, on the ABPI's central platform, Disclosure UK.
+
+28.3 Disclosure must be as set out in the methodological note published by the ABPI.
+
+28.4 Transfers of value relating to research and development as defined in Clause 1.20 may be disclosed in aggregate.
+
+28.5 Disclosure in relation to individual health professionals and other relevant decision makers must be made on an individual named basis unless a lawful basis for disclosure cannot be obtained, in which case the amounts must be disclosed in aggregate.`,
+    supplementary: `Clause 28.1 Disclosure
+The focus of the requirements concerning transparency is on areas where there are direct relationships between the parties.
+
+Clause 28.2 Disclosure of Contributions to Costs Related to Events/Meetings
+If when providing sponsorship to a healthcare organisation, institution, other organisation, etc. in relation to their own event, a company contributes towards the overall cost of subsistence (food and drink), then this must be included in the disclosure.
+
+Clause 28.5 Lawful Basis for Disclosure of Transfers of Value to Individual Health Professionals and Other Relevant Decision Makers
+Companies should seek a lawful basis for individual disclosure and only disclose in aggregate where a lawful basis cannot be obtained.`
+  },
+  "29": {
+    title: "Annual Disclosure of Transfers of Value to Patient Organisations",
+    section: "Disclosure Requirements (Clauses 28-31)",
+    risk: "Medium",
+    fullText: `29.1 Companies must publicly disclose annually details of donations and grants whether financial, non-financial or a benefit-in-kind, and sponsorship (including in relation to events/meetings) made to patient organisations.
+
+Fees and expenses for the provision of contracted services, including those performed by individuals representing patient organisations, which should be paid to patient organisations must also be publicly disclosed annually.
+
+Details of each support provided to a patient organisation (transfer of value) must be publicly disclosed annually, giving in each case a description of the nature of the support and either the financial amount or the value of the non-financial support.
+
+29.2 Disclosure must be made annually on a company's website, within six months of the end of the reporting period, and the information must remain on the website for three years.
+
+29.3 A template for the disclosure of information required in relation to patient organisations is available from the PMCPA website.`,
+    supplementary: `Clause 29.1 Nature of Support
+The disclosure should describe the nature of the support.
+
+Clause 29.1 Link from Disclosure UK
+Companies should include a link from Disclosure UK to patient organisation disclosure information published on the company's website.
+
+Clause 29.1 Further Information
+An indication of the patient organisation's total income and/or the company's support as a percentage of the patient organisation's total income may be given. Companies are encouraged to be prepared to make available up-to-date information about such activities at any time in response to enquiries.`
+  },
+  "30": {
+    title: "Annual Disclosure of Transfers of Value to Members of the Public, Including Patients and Journalists",
+    section: "Disclosure Requirements (Clauses 28-31)",
+    risk: "Medium",
+    fullText: `30.1 Companies must publicly disclose annually the total amount of fees and expenses made to individual members of the UK public, including patients and journalists, for the provision of contracted services performed.
+
+30.2 The information which must be disclosed is the total amount paid to members of the UK public over the reporting period, including the number of individuals contracted and a description of the types of services provided.
+
+Companies should provide a breakdown of the total payments to each group of individuals, i.e. the public, patients and journalists, without the necessity to divulge confidential information.
+
+Fees and expenses should be disclosed separately.
+
+30.3 Disclosure must be made annually on a company's website, within six months of the end of the reporting period, and the information must remain on the website for three years.`,
+    supplementary: `Clause 30.1 Contracted Services
+Only certain services provided by members of the public, including patients and journalists, are covered by the Code. The services covered by the Code generally relate to healthcare, disease or medicine.`
+  },
+  "31": {
+    title: "Timings, Duration and Retention of Disclosure Information",
+    section: "Disclosure Requirements (Clauses 28-31)",
+    risk: "Low",
+    fullText: `31.1 Disclosures must be made within six months of the end of the reporting period.
+
+31.2 Information disclosed in relation to Clauses 28, 29 and 30 must remain publicly available for a minimum of three years.
+
+31.3 Companies must retain supporting documentation for a minimum of five years from the end of the reporting period in relation to which the documentation is relevant.`,
+    supplementary: `Clause 31.1 Timing
+All disclosures must be made within six months of the end of the reporting period.
+
+Clause 31.2 Duration
+Information disclosed must remain publicly available for a minimum of three years.
+
+Clause 31.3 Retention
+Companies must retain supporting documentation to substantiate the disclosures made. This documentation must be retained for a minimum of five years from the end of the relevant reporting period.`
+  }
+};
+
+const PMCPA_CASES = [
+  {
+    id: "AUTH/1790/1/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1790106-auth1791106-merck-sharp-dohme-and-roche-v-glaxosmithkline/",
+    company: "GlaxoSmithKline",
+    drugs: ["Bonviva", "Fosamax"],
+    clauses: ["7.2", "7.3"],
+    therapy: "Bone Health",
+    outcome: "Breach ruled",
+    complainant: "Merck Sharp & Dohme (Competitor)",
+    date: "January 2006",
+    sanctions: "Undertaking received",
+    summary: "Complaint about patient preference claims comparing Bonviva to Fosamax.",
+    originalText: `Merck Sharp & Dohme complained about the promotion of Bonviva (ibandronic acid) by Roche and GlaxoSmithKline.
+The material at issue, a pharmacy leavepiece, a mailer and a journal advertisement, inter alia compared patient preference for Bonviva vs alendronate, Merck Sharp & Dohme's product Fosamax.
+Merck Sharp & Dohme noted that in the leavepiece, the question 'Faced with 52 or 12 tablets a year, what would [your] patients prefer?' introduced the claims that 'Patients prefer a monthly to a weekly bisphosphonate' (stated twice) and 'In a 6-month clinical study … [of those] patients expressing a preference' … [71%] (from a graph) 'preferred a once-monthly to a weekly bisphosphonate'. In the mailer and the advertisement, the question introduced the claim that 'It's no surprise that … 71% chose Bonviva once-monthly over alendronate once-weekly'. Merck Sharp & Dohme alleged that these claims referred to a comparison of Bonviva, prescribed one tablet monthly, and Fosamax Once Weekly, prescribed one tablet weekly, which was unfair, inaccurate and misleading.
+The comparison implied that both medicines had the same clinical benefits which was not so. Fosamax Once Weekly had been shown to reduce the risk of vertebral and hip fractures in postmenopausal osteoporosis (PMO), whereas no efficacy in hip fractures had been demonstrated for Bonviva.
+By omitting to mention this difference the material did not present the attributes of Bonviva objectively based on an uptodate evaluation of all the evidence and was thus incomplete and misleading. This failure to present the medicine objectively and without exaggerating its properties would amount to promotion not encouraging the rational use of a medicine and be in breach of the 2006 Code.
+Merck Sharp & Dohme noted that the Bonviva summary of product characteristics (SPC) stated that the product was for 'Treatment of osteoporosis in postmenopausal women in order to reduce the risk of vertebral fractures. Efficacy on femoral neck fractu...`
+  },
+  {
+    id: "AUTH/1789/1/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1789106-pharmacist-v-astrazeneca/",
+    company: "AstraZeneca",
+    drugs: ["Arimidex"],
+    clauses: ["10.1"],
+    therapy: "Oncology",
+    outcome: "Breach ruled",
+    complainant: "NHS Pharmacist",
+    date: "January 2006",
+    sanctions: "Undertaking received",
+    summary: "Mailing appeared non-promotional due to 'Happy Birthday' envelope.",
+    originalText: `The deputy director of pharmacy at an NHS foundation trust complained that an Arimidex (anastrozole) mailing, sent by AstraZeneca, appeared to be non-promotional because the envelope had 'Happy Birthday' printed on the front.`
+  },
+  {
+    id: "AUTH/1800/2/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1800206-primary-care-trust-head-of-prescribing-v-astrazeneca/",
+    company: "AstraZeneca",
+    drugs: ["Nexium"],
+    clauses: ["4.1", "4.3"],
+    therapy: "Gastroenterology",
+    outcome: "Breach ruled",
+    complainant: "PCT Head of Prescribing",
+    date: "February 2006",
+    sanctions: "Undertaking received",
+    summary: "Meeting invitation referred to Nexium without prescribing information.",
+    originalText: `The head of prescribing at a primary care trust stated that several members of his team were invited to an educational meeting, 'Burning Issues in Gastroenterology', sponsored by AstraZeneca. The invitation had been emailed from two different sources.
+The invitation referred to an indication for Nexium (esomeprazole) without providing prescribing information for this product. Additionally, one of the emails to which the invitation was attached also referred to Nexium, again without any prescribing information. In both of these cases the non-proprietary name did not appear adjacent to the brand name.`
+  },
+  {
+    id: "AUTH/1802/2/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1802206-teaching-primary-care-trust-head-of-medicines-management-v-merck/",
+    company: "Merck",
+    drugs: ["Glucophage"],
+    clauses: ["4.1", "7.2", "7.4"],
+    therapy: "Diabetes",
+    outcome: "Breach ruled",
+    complainant: "PCT Head of Medicines Management",
+    date: "February 2006",
+    sanctions: "Undertaking received",
+    summary: "GI-friendly claim could not be substantiated; prescribing information illegible.",
+    originalText: `The head of medicines management at a primary care trust complained about a journal advertisement for Glucophage SR (prolonged release metformin) issued by Merck. The complainant alleged that the claim 'More GI-friendly than IR [immediate release] metformin!' could not be substantiated.
+No references were cited in support of the claim and the summary of product characteristics (SPC) clearly suggested that gastrointestinal (GI) symptoms were very common with Glucophage SR.
+The complainant further stated that the writing in the advertisement was so small he had had to use a magnifying glass to read it.`
+  },
+  {
+    id: "AUTH/1803/2/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1803206-auth1804206-proctor-gamble-and-sanofi-aventis-v-roche-and-glaxosmithkline/",
+    company: "Roche and GlaxoSmithKline",
+    drugs: ["Bonviva", "Actonel"],
+    clauses: ["7.2", "7.4"],
+    therapy: "Bone Health",
+    outcome: "Breach ruled",
+    complainant: "Procter & Gamble and Sanofi-Aventis (Competitors)",
+    date: "February 2006",
+    sanctions: "Undertaking received",
+    summary: "Slide kits misleadingly implied NICE recommendation applied to Bonviva.",
+    originalText: `Procter & Gamble and Sanofi-Aventis complained jointly about two Bonviva Once Monthly (ibandronate) slide kits issued by Roche and GlaxoSmithKline. Procter & Gamble and Sanofi-Aventis supplied Actonel (risedronate).
+Procter & Gamble and Sanofi-Aventis noted that slide 6 in the slide kit entitled 'Osteoporosis, bisphosphonates and Bonviva (ibandronic acid)' correctly described ibandronate as a bisphosphonate. Slide 11 stated that the National Institute for Health and Clinical Excellence (NICE) recommended bisphosphonates as first-line therapy in the secondary prevention of osteoporotic fragility fractures. Only alendronate, etidronate and risedronate, and not ibandronate, had been evaluated by NICE. By not excluding ibandronate, slide 11 misled the health professional to believe that NICE had recommended ibandronate as well. The NICE recommendation was based on an analysis of the cost effectiveness of medicines. Ibandronate was not licensed, nor had it demonstrated efficacy, in preventing hip fractures, the key cost driver in osteoporosis health economic evaluations. Efficacy of ibandronate in preventing nonvertebral fractures, another costly treatment, had also not been demonstrated. It should therefore not be implied that NICE would group ibandronate with the other bisphosphonates. Indeed during the evaluation of the available evidence the Scottish Medicines Consortium concluded that a grouping of ibandronate with other bisphosphonates in terms of hip and non-vertebral fractures was not appropriate. The omissions made in this slide kit were alleged to be in breach of the Code.
+Slide 11 also claimed that bisphosphonates in clinical trials had demonstrated vertebral and non-vertebral fracture reduction efficacy. The slide inferred this was also true for Bonviva, which was not the case, as specifically and unambiguously noted in the Bonviva Once Monthly summary of product characteristics (SPC). These claims were alleged to be in breach of the Code.`
+  },
+  {
+    id: "AUTH/1805/3/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1805306-general-practitioner-v-lundbeck/",
+    company: "Lundbeck",
+    drugs: ["Cipralex"],
+    clauses: ["7.2"],
+    therapy: "Mental Health",
+    outcome: "Breach ruled",
+    complainant: "General Practitioner",
+    date: "March 2006",
+    sanctions: "Undertaking received",
+    summary: "Misleading cost comparison bar chart shown by representative.",
+    originalText: `A general practitioner complained about a cost comparison bar chart for Cipralex (escitalopram) shown to him by a representative from Lundbeck. The bar chart showed the price of Cipralex on the left-hand side and then what appeared to be the price of the generic competitors. One had to look closely to see that the prices shown were in fact those of the branded products of those generic medicines mentioned. The prices of the generic medicines mentioned were on the whole much less expensive than those shown.
+This gave a totally misleading impression of the cost of Cipralex compared to its competitors.`
+  },
+  {
+    id: "AUTH/1807/3/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1807306-and-auth1810306-the-sunday-timesdirector-and-a-general-practitioner-v-pfizer/",
+    company: "Pfizer",
+    drugs: [],
+    clauses: ["2", "9.1", "18.1"],
+    therapy: "Diabetes",
+    outcome: "Breach ruled",
+    complainant: "The Sunday Times / General Practitioner",
+    date: "March 2006",
+    sanctions: "Undertaking, Public Reprimand, Audit",
+    summary: "Nursing advisors paid bonuses to 'influence' prescriptions.",
+    originalText: `An article entitled 'Nurses earn bonuses for use of latest drugs', which appeared in The Sunday Times, criticized the activities of, inter alia, Pfizer. In accordance with established practice the matter was taken up by the Director as a complaint under the Code (Case AUTH/1807/3/06).
+The article stated that Pfizer had paid nurses through an agency to conduct free audits in GP surgeries to identify patients with conditions such as asthma or diabetes who might benefit from a new medicine. The nurses were paid a salary and usually a bonus; nurses were said to be rewarded for the number of surgeries they visited or the number of patients or records they saw. The article also stated that the nurses were described in promotional literature as being able to 'influence' new prescriptions for the benefit of their pharmaceutical companies. The nurses were routinely backed up by sales teams.
+A general practitioner subsequently complained about the involvement of Pfizer in providing nursing advisors as detailed in The Sunday Times (Case AUTH/1810/3/06). The complainant was greatly concerned about the nurse advisors because they had a conflict of interest to promote a particular product. The Sunday Times had assured the complainant that the story was correct. The GP alleged that it was a clear admission that the nurse advisors were not independent but were involved in the marketing of medicines. A breach of the Code was alleged.`
+  },
+  {
+    id: "AUTH/1797/2/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1797206-editor-of-a-pharmacy-journal-v-bayer/",
+    company: "Bayer",
+    drugs: ["Levitra"],
+    clauses: ["26.1"],
+    therapy: "Erectile Dysfunction",
+    outcome: "No breach",
+    complainant: "Editor of Pharmacy Journal",
+    date: "February 2006",
+    sanctions: "None",
+    summary: "Celebrity endorsement of Levitra in BBC and Saga Magazine articles.",
+    originalText: `The editor of a pharmacy journal queried the appropriateness of celebrity endorsement in relation to two online articles, one on the BBC website and one on the Saga Magazine website, which referred favourably to the merits of Levitra (vardenafil) for the treatment of erectile dysfunction. The Director decided to take the matter up as a complaint under the Code with Bayer, the suppliers of Levitra.
+In the BBC article, the sporting celebrity was reported as stating: 'The impotence drug Viagra did not help me and I found an alternative called Cialis did not have very quick results, but a drug called Levitra suited my lifestyle. I took it and within 15 minutes I could be 'in action'.' The Saga Magazine article was in a similar vein and, inter alia, reported the celebrity as describing Levitra as 'perfect'. They noted that the celebrity was also the spokesman for the 'SortEDin10' campaign.`
+  },
+  {
+    id: "AUTH/3045/6/18",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/a3045-anonymous-v-pfizer/",
+    company: "Pfizer",
+    drugs: [],
+    clauses: ["15.2"],
+    therapy: "Oncology",
+    outcome: "No breach",
+    complainant: "Anonymous (contactable)",
+    date: "June 2018",
+    sanctions: "None",
+    summary: "Cancer data project not declared as joint working.",
+    originalText: `An anonymous, contactable complainant considered that a cancer data project, operating in a named Scottish region, appeared to be a joint working project although it had not been declared as such by the four companies involved including Pfizer.  The complainant stated that the ABPI had, inter alia, published news of the collaboration.  The complainant had not seen relevant details published on Pfizer's website, noting that an executive summary should be published before such projects start.  If such details were on the website they were not visible and hence transparent – the project was not listed alongside Pfizer' other joint working projects.
+The complainant acknowledged that it might be a very positive joint working project but queried whether, as long as their project was endorsed by the ABPI, member companies did not have to comply with the Code.  The complainant queried whether the ABPI was leading companies to flagrantly bypass the Code.`
+  },
+  {
+    id: "AUTH/1796/2/06",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/auth1796206-primary-care-trust-head-of-prescribing-v-novo-nordisk/",
+    company: "Novo Nordisk",
+    drugs: [],
+    clauses: [],
+    therapy: "Diabetes",
+    outcome: "No breach",
+    complainant: "PCT Head of Prescribing",
+    date: "February 2006",
+    sanctions: "None",
+    summary: "Discontinuation announcement allegedly promoted insulin analogues.",
+    originalText: `The head of prescribing at a primary care trust complained about a four page leaflet sent by Novo Nordisk entitled 'Discontinuation Announcement'. Page 1 took the form of a 'Dear Colleague' letter and stated that Novo Nordisk's animal insulin range (Pork Actrapid, Pork Mixtard and Pork Insulatard) would not be available after 31 December 2007.
+The letter referred readers to page 4 of the leaflet, the back page, which featured a chart of alternative preparations (insulin analogues, human insulins and other animal insulins) from Novo Nordisk and other manufacturers. Prescribing information for the Novo Nordisk insulins was included together with a statement as to where it could be found. The date of preparation of the leaflet was January 2006.
+The complainant appreciated the company giving the NHS very early notice of this product withdrawal but was concerned that the first sentence of the letter 'As you are probably aware the vast majority of patients with diabetes who require insulin are now initiated on analogue insulins' might not be true; the sentence had little to do with the reason for the letter. It became clearer why the sentence was included when one noted that in the table of possible alternative preparations from Novo Nordisk on the reverse of the letter insulin analogues appeared at the far left while the 'equivalent' human products were in the centre column. In response to a query the complainant had received a similar table of data from the medical information team. This table compared the different products and highlighted the similarities between the human and animal products and also showed the differences compared to the analogue insulin equivalents.
+The complainant considered that it was apparent from the inclusion of the first sentence and the layout of the table that the letter was not merely about the discontinuation of animal insulin but also promoted insulin analogues.`
+  },
+  {
+    id: "AUTH/2890/5/16",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/",
+    company: "AstraZeneca",
+    drugs: ["Brilique"],
+    clauses: ["6.1", "6.2", "14.1"],
+    therapy: "Cardiovascular",
+    outcome: "Breach ruled",
+    complainant: "Anonymous",
+    date: "May 2016",
+    sanctions: "Undertaking received",
+    summary: "Comparative efficacy claims not supported by head-to-head data.",
+    originalText: `An anonymous complainant alleged that promotional materials for Brilique (ticagrelor) made comparative superiority claims against clopidogrel that were misleading. The materials stated Brilique was "superior" in reducing cardiovascular death without adequately contextualising the data or acknowledging limitations in the comparison.
+
+The Panel ruled the claims breached Clause 6.1 (misleading) as the superiority claim was presented in absolute terms when the clinical significance was debatable. The Panel also ruled a breach of Clause 6.2 as the company could not adequately substantiate the broad superiority claim as presented. A breach of Clause 14.1 was ruled as the comparison did not meet the requirement to be balanced and fair.`
+  },
+  {
+    id: "AUTH/3102/9/18",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/",
+    company: "Novartis",
+    drugs: ["Entresto"],
+    clauses: ["6.1", "6.4", "14.4"],
+    therapy: "Heart Failure",
+    outcome: "Breach ruled",
+    complainant: "Healthcare Professional",
+    date: "September 2018",
+    sanctions: "Undertaking received",
+    summary: "Exaggerated efficacy and implied safety claims in promotional materials.",
+    originalText: `A healthcare professional complained about promotional materials for Entresto (sacubitril/valsartan) which they alleged contained exaggerated claims about mortality reduction and implied the medicine was safer than alternatives.
+
+The Panel ruled a breach of Clause 6.1 as the headline claim "Proven to reduce the risk of cardiovascular death" was not adequately balanced with information about the patient population and comparative context. A breach of Clause 6.4 was ruled because phrases like "well-tolerated" and "favourable safety profile" were used without adequate qualification. A breach of Clause 14.4 was ruled for the use of "leading" in describing the medicine's efficacy.`
+  },
+  {
+    id: "AUTH/3245/3/19",
+    url: "https://www.pmcpa.org.uk/cases/completed-cases/",
+    company: "Eli Lilly",
+    drugs: ["Trulicity"],
+    clauses: ["6.2", "14.1", "14.3"],
+    therapy: "Diabetes",
+    outcome: "Breach ruled",
+    complainant: "Competitor Company",
+    date: "March 2019",
+    sanctions: "Undertaking received",
+    summary: "Inadequate substantiation for comparative claims; data on file not provided in time.",
+    originalText: `A competitor company complained about comparative claims made for Trulicity (dulaglutide) against other GLP-1 receptor agonists. The complainant alleged the claims could not be substantiated and that a request for data on file had not been fulfilled within the required timeframe.
+
+The Panel ruled breaches of Clause 6.2 and Clause 14.1 as the comparative claims implied clinical superiority that was not supported by direct head-to-head trial data. A breach of Clause 14.3 was also ruled as the company failed to provide the requested data on file within ten working days.`
+  },
+  {
+    id: "AUTH/3401/7/20",
+    company: "Roche Products",
+    drugs: ["Tecentriq"],
+    clauses: ["6.1", "6.2", "7.2"],
+    therapy: "Oncology",
+    outcome: "Breach ruled",
+    complainant: "Healthcare Professional",
+    date: "July 2020",
+    sanctions: "Undertaking received",
+    summary: "Misleading efficacy claims; cherry-picked data presentation; inadequate substantiation.",
+    originalText: `A healthcare professional complained about promotional claims for Tecentriq (atezolizumab) alleging that efficacy data was presented in a misleading way by selectively highlighting positive outcomes while downplaying less favorable results.
+
+The Panel ruled breaches of Clause 6.1 as the material was not balanced and fair. Clause 6.2 was breached as claims went beyond what the referenced data could substantiate. Clause 7.2 was also breached as quotations from the study were used out of context.`
+  },
+  {
+    id: "AUTH/3512/2/21",
+    company: "Janssen-Cilag",
+    drugs: ["Imbruvica"],
+    clauses: ["6.1", "6.2", "14.1", "14.4"],
+    therapy: "Oncology/Haematology",
+    outcome: "Breach ruled",
+    complainant: "Anonymous",
+    date: "February 2021",
+    sanctions: "Undertaking received; company audited",
+    summary: "Unsubstantiated superiority claims; hanging comparison; superlative language.",
+    originalText: `An anonymous complainant alleged that promotional materials for Imbruvica (ibrutinib) made superiority claims against competitor products without adequate head-to-head data to support such claims.
+
+The Panel found multiple breaches. Clause 14.1 was breached due to comparative claims that were not fair and balanced. Clause 14.4 was breached for use of superlative-type language implying the product was 'best in class'. Clauses 6.1 and 6.2 were breached as claims could not be adequately substantiated and were misleading.`
+  },
+  {
+    id: "AUTH/3298/11/18",
+    company: "Boehringer Ingelheim",
+    drugs: ["Ofev"],
+    clauses: ["6.2", "7.2", "7.4"],
+    therapy: "Respiratory",
+    outcome: "Breach ruled",
+    complainant: "Competitor Company",
+    date: "November 2018",
+    sanctions: "Undertaking received",
+    summary: "Claims not substantiated by referenced study; misuse of quotations; data on file issues.",
+    originalText: `A competitor company complained that promotional claims for Ofev (nintedanib) overstated the efficacy findings from referenced clinical studies. The complainant alleged that quotations were used selectively and did not reflect the complete study conclusions.
+
+The Panel ruled breaches of Clause 6.2 as substantiation provided did not fully support the claims made. Clause 7.2 was breached as quotations were not accurate reflections of the source material. Clause 7.4 was breached as the company did not provide adequate data on file within the required timeframe.`
+  }
+];
+
+const KNOWN_BRANDS = ['humira', 'keytruda', 'ozempic', 'wegovy', 'dupixent', 'stelara', 'opdivo', 'symbicort', 'seretide', 'advair', 'xarelto', 'eliquis', 'jardiance', 'bonviva', 'fosamax', 'levitra', 'viagra', 'cialis', 'acomplia', 'nexium', 'arimidex', 'cipralex', 'glucophage', 'actonel', 'entresto', 'trulicity', 'brilique'];
+const KNOWN_COMPANIES = ['pfizer', 'novartis', 'roche', 'merck', 'abbvie', 'astrazeneca', 'gsk', 'glaxosmithkline', 'sanofi', 'bayer', 'lilly', 'amgen', 'lundbeck', 'ipsen', 'novo nordisk', 'abbott', 'wyeth', 'boehringer', 'takeda', 'gilead', 'biogen', 'regeneron', 'vertex', 'bristol-myers', 'bms', 'janssen'];
+
+// Generic/molecule names - comparing to these also triggers compliance checks
+const KNOWN_GENERICS = [
+  // Biologics/monoclonals
+  'adalimumab', 'pembrolizumab', 'nivolumab', 'rituximab', 'trastuzumab', 'bevacizumab', 'infliximab', 'etanercept', 'ustekinumab', 'secukinumab', 'dupilumab',
+  // GLP-1s / diabetes
+  'semaglutide', 'liraglutide', 'dulaglutide', 'exenatide', 'tirzepatide', 'metformin', 'sitagliptin', 'empagliflozin', 'dapagliflozin', 'canagliflozin',
+  // Cardiovascular
+  'ticagrelor', 'clopidogrel', 'rivaroxaban', 'apixaban', 'warfarin', 'dabigatran', 'edoxaban', 'atorvastatin', 'rosuvastatin', 'simvastatin', 'sacubitril', 'valsartan',
+  // Respiratory
+  'fluticasone', 'salmeterol', 'budesonide', 'formoterol', 'tiotropium', 'salbutamol', 'montelukast',
+  // Oncology
+  'imatinib', 'erlotinib', 'gefitinib', 'osimertinib', 'ibrutinib', 'venetoclax', 'lenalidomide', 'palbociclib',
+  // CNS/Pain
+  'escitalopram', 'sertraline', 'fluoxetine', 'venlafaxine', 'duloxetine', 'pregabalin', 'gabapentin', 'tramadol', 'morphine', 'oxycodone', 'fentanyl',
+  // Bone
+  'alendronate', 'risedronate', 'ibandronate', 'zoledronic acid', 'denosumab',
+  // Erectile dysfunction
+  'sildenafil', 'tadalafil', 'vardenafil',
+  // GI
+  'omeprazole', 'esomeprazole', 'lansoprazole', 'pantoprazole',
+  // Other common
+  'paracetamol', 'ibuprofen', 'naproxen', 'diclofenac', 'amoxicillin', 'azithromycin', 'doxycycline'
+];
+
+const COMPLIANCE_RULES = [
+  // HIGH RISK - serious violations
+  { pattern: /\b(best|greatest|strongest|most effective|safest|fastest|leading|first-line|gold standard)\b/i, clause: '14.4', risk: 'high', reason: 'Superlative claim - Clause 14.4 states "Superlatives must not be used. It must not be claimed or implied that any medicine is \'best\', \'stronger\', \'safest\' or similar."' },
+  { pattern: /\bsafe\b(?!\s*(ty|and|when|profile|r\b))/i, clause: '6.4', risk: 'high', reason: 'Unqualified "safe" - Clause 6.4: "The word \'safe\' must not be used without qualification."' },
+  { pattern: /\b(no side effects?|without side effects?|side.?effect.?free)\b/i, clause: '6.4', risk: 'high', reason: 'Clause 6.4: "It must not be stated that a product has no adverse reactions, toxic hazards or risks of addiction or dependency."' },
+  { pattern: /\b(cure[sd]?|eliminates?|eradicates?)\b/i, clause: '6.1', risk: 'high', reason: 'Absolute efficacy claim - must be "accurate, balanced, fair, objective" per Clause 6.1' },
+  { pattern: /\b(superior|better than|more effective than|outperforms?)\b/i, clause: '14.1', risk: 'high', reason: 'Comparative superiority claim - Clause 14.1 requires claims be "accurate, balanced, fair, objective" with substantiation' },
+  { pattern: /\b(patients? prefer|preference)\b/i, clause: '7.2', risk: 'high', reason: 'Patient preference claim - see AUTH/1790/1/06 (Bonviva/Fosamax) where such claims were ruled in breach' },
+  { pattern: /\b(guaranteed|100%|always works?)\b/i, clause: '6.1', risk: 'high', reason: 'Absolute guarantee - claims must be capable of substantiation per Clause 6.2' },
+  
+  // MEDIUM RISK - require attention
+  { pattern: /\b(unique|only|first|novel)\b/i, clause: '14.4', risk: 'medium', reason: 'Special claim - Clause 14.4: "Where a special claim is made for a medicine, such as \'unique\', the term should in its context be capable of substantiation."' },
+  { pattern: /\b(compared to|versus|vs\.?|compared with)\b/i, clause: '14.1', risk: 'medium', reason: 'Comparison detected - must comply with Clause 14.1 requirements for accuracy and balance' },
+  { pattern: /\b(proven|clinically proven|demonstrated)\b/i, clause: '6.2', risk: 'medium', reason: 'Proof claim - must be substantiable per Clause 6.2; ensure referenced studies support the specific claim' },
+  { pattern: /\b(recommended|guideline[s]?)\b/i, clause: '6.1', risk: 'medium', reason: 'Guideline reference - ensure accurate representation of recommendations; do not overstate endorsement' },
+  { pattern: /\b(significant(ly)?|substantial(ly)?)\b/i, clause: '6.1', risk: 'medium', reason: 'Statistical significance claim - ensure clinical relevance matches statistical significance' },
+  
+  // LOW RISK - worth noting but less serious
+  { pattern: /\bnew\b/i, clause: '6.5', risk: 'low', reason: 'Clause 6.5: "The word \'new\' must not be used to describe any product...which has been generally available...for more than twelve months"' },
+  { pattern: /\b(innovative|advanced|modern|latest)\b/i, clause: '6.1', risk: 'low', reason: 'Marketing language - ensure claims are accurate and not exaggerated' },
+  { pattern: /\b(convenient|easy|simple)\b/i, clause: '6.1', risk: 'low', reason: 'Convenience claims should be substantiable and not overstate benefits' },
+  { pattern: /\b(fast(er)?|quick(er)?|rapid(ly)?)\b/i, clause: '6.1', risk: 'low', reason: 'Speed claims - ensure supported by data with appropriate context' },
+  { pattern: /\b(effective|efficacy|efficacious)\b/i, clause: '6.2', risk: 'low', reason: 'Efficacy claim - ensure substantiation is available per Clause 6.2' },
+  { pattern: /\b(well.?tolerated|favou?rable.?safety)\b/i, clause: '6.4', risk: 'low', reason: 'Safety language - ensure adequately qualified and substantiable' },
+  { pattern: /\b(once.?daily|once.?weekly|once.?monthly)\b/i, clause: '6.1', risk: 'low', reason: 'Dosing claim - verify accuracy against SmPC' }
+];
+
+function ClauseModal({ clauseNum, onClose }) {
+  const baseClause = clauseNum.split('.')[0];
+  const clause = ABPI_CLAUSES[baseClause];
+  if (!clause) return null;
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto" onClick={onClose}>
+      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl my-4" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-gradient-to-r from-cyan-600 to-cyan-700 text-white p-4">
+          <div className="flex justify-between items-start">
+            <div>
+              <span className="font-mono font-bold text-2xl">Clause {baseClause}</span>
+              <h2 className="text-lg mt-1">{clause.title}</h2>
+              <div className="flex gap-2 mt-2">
+                <span className="text-xs bg-white/20 px-2 py-1 rounded">{clause.section}</span>
+                <span className={`text-xs px-2 py-1 rounded ${clause.risk === 'High' ? 'bg-red-500' : clause.risk === 'Medium' ? 'bg-amber-500' : 'bg-green-500'}`}>{clause.risk} Risk</span>
+              </div>
+            </div>
+            <button onClick={onClose} className="text-white/80 hover:text-white text-3xl">×</button>
+          </div>
+        </div>
+        <div className="p-6">
+          <div className="bg-slate-50 rounded-lg p-5 mb-4 border-l-4 border-cyan-500">
+            <h3 className="font-semibold text-slate-700 mb-3 text-sm uppercase tracking-wide">Full Clause Text (Verbatim from ABPI Code 2024)</h3>
+            <div className="text-slate-800 whitespace-pre-line text-sm leading-relaxed font-mono bg-white p-4 rounded border">{clause.fullText}</div>
+          </div>
+          {clause.supplementary && (
+            <div className="bg-amber-50 rounded-lg p-5 border border-amber-200">
+              <h3 className="font-semibold text-amber-800 mb-3 text-sm uppercase tracking-wide">Supplementary Information (Verbatim)</h3>
+              <div className="text-slate-700 whitespace-pre-line text-sm leading-relaxed">{clause.supplementary}</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CaseModal({ caseData, onClose }) {
+  const [showOriginal, setShowOriginal] = React.useState(false);
+  if (!caseData) return null;
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto" onClick={onClose}>
+      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl my-4" onClick={e => e.stopPropagation()}>
+        <div className={`sticky top-0 p-4 ${caseData.outcome.includes('Breach') ? 'bg-gradient-to-r from-red-600 to-red-700' : 'bg-gradient-to-r from-green-600 to-green-700'} text-white`}>
+          <div className="flex justify-between items-start">
+            <div>
+              <span className="font-mono font-bold text-xl">{caseData.id}</span>
+              <span className="ml-3 text-sm bg-white/20 px-2 py-1 rounded">{caseData.outcome}</span>
+              <h2 className="text-lg mt-1">vs {caseData.company}</h2>
+              <p className="text-sm text-white/80 mt-1">{caseData.complainant} • {caseData.date}</p>
+            </div>
+            <button onClick={onClose} className="text-white/80 hover:text-white text-3xl">×</button>
+          </div>
+        </div>
+        <div className="p-6">
+          <div className="flex gap-2 flex-wrap mb-4">
+            {caseData.drugs.map(d => <span key={d} className="text-sm bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-medium">{d}</span>)}
+            {caseData.clauses.map(cl => <span key={cl} className="text-sm bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-medium">Clause {cl}</span>)}
+            <span className="text-sm bg-slate-100 text-slate-700 px-3 py-1 rounded-full">{caseData.therapy}</span>
+          </div>
+          
+          {caseData.sanctions && caseData.sanctions !== "None" && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+              <span className="font-semibold text-red-800">Sanctions:</span>
+              <span className="text-red-700 ml-2">{caseData.sanctions}</span>
+            </div>
+          )}
+          
+          <div className="bg-slate-50 rounded-lg p-5 mb-4">
+            <h3 className="font-semibold text-slate-700 mb-2">Summary</h3>
+            <p className="text-slate-700">{caseData.summary}</p>
+          </div>
+
+          <div className="flex gap-2 mb-4">
+            <button 
+              onClick={() => setShowOriginal(!showOriginal)}
+              className={`px-4 py-2 rounded-lg font-medium transition-colors ${showOriginal ? 'bg-cyan-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}`}
+            >
+              {showOriginal ? '✓ Showing Original Text' : '📄 View Original PMCPA Text'}
+            </button>
+            <a 
+              href={caseData.url} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            >
+              🔗 View on PMCPA Website
+            </a>
+          </div>
+          
+          {showOriginal && (
+            <div className="bg-white border-2 border-cyan-200 rounded-lg p-5 mb-4">
+              <h3 className="font-semibold text-cyan-800 mb-3 flex items-center gap-2">
+                <span>📋</span> Original PMCPA Case Text (Unedited)
+              </h3>
+              <div className="text-slate-700 whitespace-pre-line text-sm leading-relaxed font-mono bg-slate-50 p-4 rounded">
+                {caseData.originalText}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function CompliCheck() {
+  const [activeTab, setActiveTab] = React.useState('check');
+  const [claimText, setClaimText] = React.useState('');
+  const [apiKey, setApiKey] = React.useState(localStorage.getItem('complicheck_api_key') || '');
+  const [showApiKeyInput, setShowApiKeyInput] = React.useState(!localStorage.getItem('complicheck_api_key'));
+  
+  const saveApiKey = (key) => {
+    setApiKey(key);
+    if (key) {
+      localStorage.setItem('complicheck_api_key', key);
+      setShowApiKeyInput(false);
+    }
+  };
+  const [uploadedFiles, setUploadedFiles] = React.useState([]);
+  const [analysisResult, setAnalysisResult] = React.useState(null);
+  const [isAnalysing, setIsAnalysing] = React.useState(false);
+  const [fileReadingStatus, setFileReadingStatus] = React.useState('');
+
+  // PDF.js loader
+  const loadPdfJs = async () => {
+    if (window.pdfjsLib) return window.pdfjsLib;
+    return new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      script.onload = () => {
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        } catch (e) {
+          console.error('PDF.js init error:', e);
+          resolve(null);
+        }
+      };
+      script.onerror = () => {
+        console.error('Failed to load PDF.js');
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+  };
+
+  const extractPdfText = async (file) => {
+    try {
+      setFileReadingStatus('Loading PDF library...');
+      const pdfjsLib = await loadPdfJs();
+      if (!pdfjsLib) {
+        return { text: '', error: 'PDF library failed to load. Try uploading a .txt file instead.' };
+      }
+      setFileReadingStatus('Reading PDF file...');
+      const arrayBuffer = await file.arrayBuffer();
+      if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+        return { text: '', error: 'Could not read file data' };
+      }
+      setFileReadingStatus('Parsing PDF...');
+      const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+      const pdf = await loadingTask.promise;
+      if (!pdf || pdf.numPages === 0) {
+        return { text: '', error: 'PDF appears to be empty or corrupted' };
+      }
+      let fullText = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        setFileReadingStatus(`Extracting page ${i}/${pdf.numPages}...`);
+        const page = await pdf.getPage(i);
+        const textContent = await page.getTextContent();
+        const pageText = textContent.items.map(item => item.str).join(' ');
+        fullText += pageText + '\n\n';
+      }
+      const trimmedText = fullText.trim();
+      if (trimmedText.length < 50) {
+        return { text: trimmedText, error: 'Warning: Very little text extracted. PDF may be image-based or scanned.' };
+      }
+      return { text: trimmedText, error: null };
+    } catch (error) {
+      console.error('PDF extraction error:', error);
+      return { text: '', error: `PDF extraction failed: ${error.message}. Try copying text to a .txt file.` };
+    }
+  };
+
+  const handleFileUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    for (const file of files) {
+      const fileName = file.name.toLowerCase();
+      const fileId = Date.now() + Math.random();
+      const fileSize = (file.size / 1024).toFixed(1) + ' KB';
+      if (fileName.endsWith('.pdf')) {
+        setUploadedFiles(prev => [...prev, { name: file.name, size: fileSize, id: fileId, content: '', extracted: false, processing: true }]);
+        const result = await extractPdfText(file);
+        setUploadedFiles(prev => prev.map(f => f.id === fileId ? { ...f, content: result.text, extracted: result.text.length > 0, error: result.error, processing: false } : f));
+        setFileReadingStatus('');
+      } else {
+        const reader = new FileReader();
+        reader.onload = (ev) => setUploadedFiles(prev => [...prev, { name: file.name, size: fileSize, id: fileId, content: ev.target.result, extracted: true }]);
+        reader.readAsText(file);
+      }
+    }
+    e.target.value = '';
+  };
+
+  const removeFile = (fileId) => setUploadedFiles(prev => prev.filter(f => f.id !== fileId));
+
+  const checkSubstantiation = async (claimText, documents, setStep) => {
+    if (!documents || documents.length === 0) return { results: [], score: 0, analysis: 'No document content to analyse.' };
+    setStep(`AI analysing claim against ${documents.length} reference document(s)...`);
+    
+    // Distribute content limit across all documents (40,000 total chars, split evenly)
+    const TOTAL_CHAR_LIMIT = 40000;
+    const charPerDoc = Math.floor(TOTAL_CHAR_LIMIT / documents.length);
+    
+    // Build document sections with fair allocation
+    const docSections = documents.map((doc, idx) => {
+      const content = doc.content || '';
+      const truncated = content.length > charPerDoc;
+      const usedContent = truncated ? content.substring(0, charPerDoc) + '\n[...truncated...]' : content;
+      return `=== DOCUMENT ${idx + 1}: ${doc.name} (${content.length.toLocaleString()} chars${truncated ? `, showing first ${charPerDoc.toLocaleString()}` : ''}) ===\n${usedContent}`;
+    }).join('\n\n--- END OF DOCUMENT ---\n\n');
+
+    try {
+      if (!apiKey) {
+        return { results: [], score: 0, analysis: 'API key required for AI analysis. Click "Set API Key" above.', documentsAnalysed: 0 };
+      }
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 2500,
+          messages: [{
+            role: "user",
+            content: `You are a UK pharmaceutical regulatory expert checking if promotional claims can be substantiated per ABPI Code Clause 6.2.
+
+PROMOTIONAL CLAIM TO ANALYSE:
+"${claimText}"
+
+REFERENCE DOCUMENTS (${documents.length} documents provided - check ALL of them):
+${docSections}
+
+CRITICAL INSTRUCTION: You MUST check ALL ${documents.length} documents provided above. A claim may be supported by evidence spread across multiple documents. For each claim, search through ALL documents before determining if it is supported.
+
+TASK: Identify each specific claim in the promotional text and determine if ANY of the reference documents provide adequate substantiation.
+
+For each claim, assess:
+1. The exact claim being made
+2. Whether there is supporting evidence in ANY of the documents (specify which document)
+3. If the evidence fully supports, partially supports, or does not support the claim
+4. Any gaps or concerns with the substantiation
+
+Respond ONLY with valid JSON in this exact format:
+{
+  "claims": [
+    {
+      "claim": "the specific claim text",
+      "type": "efficacy|safety|comparison|statistical|study|other",
+      "supported": true or false,
+      "sourceDoc": "Document name where evidence was found, or 'None' if not found",
+      "evidence": "specific evidence from document or explanation of what is missing",
+      "concern": "any regulatory concern even if technically supported, or null"
+    }
+  ],
+  "documentsAnalysed": ${documents.length},
+  "overallScore": 0-100,
+  "summary": "2-3 sentence overall assessment of substantiation quality, mentioning which documents were most relevant"
+}`
+          }]
+        })
+      });
+      const data = await response.json();
+      const text = data.content?.[0]?.text || '';
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]);
+        return { 
+          results: parsed.claims || [], 
+          score: parsed.overallScore || 0, 
+          analysis: parsed.summary || '',
+          documentsAnalysed: parsed.documentsAnalysed || documents.length
+        };
+      }
+      return { results: [], score: 0, analysis: 'Could not parse AI analysis results.', documentsAnalysed: 0 };
+    } catch (error) {
+      return { results: [], score: 0, analysis: 'Analysis error: ' + error.message, documentsAnalysed: 0 };
+    }
+  };
+  const [searchQuery, setSearchQuery] = React.useState('');
+  const [codeSearchQuery, setCodeSearchQuery] = React.useState('');
+  const [expandedClause, setExpandedClause] = React.useState(null);
+  const [selectedClauseModal, setSelectedClauseModal] = React.useState(null);
+  const [selectedCaseModal, setSelectedCaseModal] = React.useState(null);
+  const [analysisStep, setAnalysisStep] = React.useState('');
+
+  const analyseClaim = async () => {
+    if (!claimText.trim()) return;
+    setIsAnalysing(true);
+    setAnalysisResult(null);
+    setAnalysisStep('Checking against ABPI Code 2024...');
+    await new Promise(r => setTimeout(r, 500));
+
+    const issues = [];
+    let totalRisk = 0;
+    const clausesFound = new Set();
+    const textLower = claimText.toLowerCase();
+
+    const foundBrands = KNOWN_BRANDS.filter(b => textLower.includes(b));
+    if (foundBrands.length > 0) { 
+      issues.push({ level: 'high', clause: '14.1', reason: `Competitor product detected: ${foundBrands.join(', ')}. Per Clause 14.1, comparisons must be fair, balanced, based on relevant aspects, and substantiable.`, match: foundBrands.join(', ') }); 
+      clausesFound.add('14'); 
+      totalRisk += 4; 
+    }
+    
+    const foundCompanies = KNOWN_COMPANIES.filter(c => textLower.includes(c));
+    if (foundCompanies.length > 0) { 
+      issues.push({ level: 'high', clause: '6.6', reason: `Competitor company mentioned: ${foundCompanies.join(', ')}. Per Clause 6.6, must not disparage other companies' products or activities.`, match: foundCompanies.join(', ') }); 
+      clausesFound.add('6'); 
+      totalRisk += 3; 
+    }
+    
+    const foundGenerics = KNOWN_GENERICS.filter(g => textLower.includes(g));
+    if (foundGenerics.length > 0) { 
+      issues.push({ level: 'medium', clause: '14.1', reason: `Generic/molecule name detected: ${foundGenerics.join(', ')}. Comparisons to other molecules must comply with Clause 14.1 - ensure claims are accurate, balanced, and substantiable.`, match: foundGenerics.join(', ') }); 
+      clausesFound.add('14'); 
+      totalRisk += 2; 
+    }
+    
+    COMPLIANCE_RULES.forEach(({ pattern, clause, risk, reason }) => { 
+      const m = claimText.match(pattern); 
+      if (m) { 
+        issues.push({ level: risk, clause, reason, match: m[0] }); 
+        clausesFound.add(clause.split('.')[0]); 
+        totalRisk += risk === 'high' ? 3 : risk === 'medium' ? 2 : 1; 
+      } 
+    });
+
+    // Substantiation check against uploaded documents
+    setAnalysisStep('Analysing substantiation...');
+    let substantiationResults = [], substantiationScore = 0, substantiationAnalysis = '', docsAnalysed = 0;
+    let substantiationRisk = 0; // Risk points from substantiation gaps
+    const readyFiles = uploadedFiles.filter(f => f.extracted && f.content && !f.processing);
+    const failedFiles = uploadedFiles.filter(f => !f.extracted || f.error);
+    
+    // Warn if some files couldn't be read
+    if (failedFiles.length > 0 && readyFiles.length === 0) {
+      issues.push({ 
+        level: 'high', 
+        clause: '6.2', 
+        reason: `⚠️ Could not read uploaded documents (${failedFiles.map(f => f.name).join(', ')}). Cannot verify substantiation. For PDFs, try copying text to a .txt file.`, 
+        match: 'document read error' 
+      });
+      clausesFound.add('6');
+      substantiationRisk += 3;
+    } else if (failedFiles.length > 0) {
+      issues.push({ 
+        level: 'medium', 
+        clause: '6.2', 
+        reason: `Some documents could not be read: ${failedFiles.map(f => f.name).join(', ')}. Analysis based on ${readyFiles.length} readable document(s) only.`, 
+        match: 'partial document read' 
+      });
+    }
+    
+    if (readyFiles.length > 0) {
+      const substResult = await checkSubstantiation(claimText, readyFiles, setAnalysisStep);
+      substantiationResults = substResult.results;
+      substantiationScore = substResult.score;
+      substantiationAnalysis = substResult.analysis;
+      docsAnalysed = substResult.documentsAnalysed || readyFiles.length;
+      
+      // Calculate risk from substantiation gaps (Clause 6.2 - claims must be substantiable)
+      if (substantiationResults && substantiationResults.length > 0) {
+        const unsupportedClaims = substantiationResults.filter(c => !c.supported);
+        unsupportedClaims.forEach(claim => {
+          // Normalize type to lowercase for matching
+          const claimType = (claim.type || 'other').toLowerCase();
+          
+          // Higher risk for certain claim types per ABPI Code
+          if (claimType.includes('compar') || claimType === 'comparative' || claimType === 'comparison') {
+            substantiationRisk += 4; // Comparative claims without substantiation = HIGH (Clause 14.1)
+            issues.push({ level: 'high', clause: '14.1', reason: `Unsubstantiated comparative claim: "${claim.claim}". Per Clause 14.1, comparisons must be substantiable.`, match: claim.claim });
+            clausesFound.add('14');
+          } else if (claimType.includes('efficacy') || claimType === 'effectiveness') {
+            substantiationRisk += 3; // Efficacy claims need substantiation (Clause 6.2)
+            issues.push({ level: 'high', clause: '6.2', reason: `Efficacy claim lacks substantiation: "${claim.claim}". Clause 6.2 requires all claims be capable of substantiation.`, match: claim.claim });
+            clausesFound.add('6');
+          } else if (claimType.includes('safe')) {
+            substantiationRisk += 4; // Safety claims are high risk (Clause 6.4)
+            issues.push({ level: 'high', clause: '6.4', reason: `Safety claim without adequate evidence: "${claim.claim}". Clause 6.4 requires safety claims reflect available evidence.`, match: claim.claim });
+            clausesFound.add('6');
+          } else if (claimType.includes('statistic') || claimType === 'data' || claimType === 'numerical') {
+            substantiationRisk += 3; // Statistical claims need sound basis
+            issues.push({ level: 'high', clause: '6.1', reason: `Statistical claim not found in references: "${claim.claim}". Statistical claims must have sound basis per Clause 6.1.`, match: claim.claim });
+            clausesFound.add('6');
+          } else {
+            substantiationRisk += 2; // Other unsubstantiated claims
+            issues.push({ level: 'medium', clause: '6.2', reason: `Claim may lack substantiation: "${claim.claim}". Verify supporting data exists per Clause 6.2.`, match: claim.claim });
+            clausesFound.add('6');
+          }
+        });
+        
+        // Add risk if claims have concerns even when supported
+        substantiationResults.filter(c => c.supported && c.concern).forEach(claim => {
+          substantiationRisk += 1;
+          issues.push({ level: 'low', clause: '6.1', reason: `Potential concern with claim: "${claim.claim}" - ${claim.concern}`, match: claim.claim });
+        });
+      }
+      
+      // ALWAYS add risk based on overall substantiation score (lower score = higher risk)
+      // This is separate from individual claim analysis
+      if (substantiationScore <= 30) {
+        // Very poor substantiation - HIGH risk
+        const scoreRisk = 5;
+        substantiationRisk += scoreRisk;
+        if (!issues.some(i => i.match === 'overall substantiation')) {
+          issues.push({ 
+            level: 'high', 
+            clause: '6.2', 
+            reason: `Overall substantiation score is only ${substantiationScore}%. Claims appear poorly supported by reference documents. Clause 6.2 requires all claims be capable of substantiation.`, 
+            match: 'overall substantiation' 
+          });
+          clausesFound.add('6');
+        }
+      } else if (substantiationScore <= 50) {
+        // Poor substantiation - MEDIUM-HIGH risk
+        const scoreRisk = 3;
+        substantiationRisk += scoreRisk;
+        if (!issues.some(i => i.match === 'overall substantiation')) {
+          issues.push({ 
+            level: 'high', 
+            clause: '6.2', 
+            reason: `Substantiation score is ${substantiationScore}%. Several claims may lack adequate support. Review against Clause 6.2 requirements.`, 
+            match: 'overall substantiation' 
+          });
+          clausesFound.add('6');
+        }
+      } else if (substantiationScore <= 70) {
+        // Moderate substantiation - MEDIUM risk
+        const scoreRisk = 1;
+        substantiationRisk += scoreRisk;
+        if (!issues.some(i => i.match === 'overall substantiation')) {
+          issues.push({ 
+            level: 'medium', 
+            clause: '6.2', 
+            reason: `Substantiation score is ${substantiationScore}%. Some claims may benefit from stronger evidence per Clause 6.2.`, 
+            match: 'overall substantiation' 
+          });
+          clausesFound.add('6');
+        }
+      }
+      // Score > 70 = good substantiation, no additional risk
+    } else {
+      // No documents uploaded - flag if claim contains language requiring substantiation
+      const comparativeMatch = textLower.match(/\b(superior|better|more effective|compared|versus|vs|than|outperform)/);
+      const efficacyMatch = textLower.match(/\b(efficacy|effective|efficacious|works|reduces?|improves?|prevents?)/);
+      const safetyMatch = textLower.match(/\b(safe|tolerat|adverse|side.?effect)/);
+      const statisticalMatch = textLower.match(/\b(\d+%|percent|significant|p\s*[<=]|reduction|increase)/);
+      
+      if (comparativeMatch) {
+        substantiationRisk += 3;
+        issues.push({ level: 'high', clause: '14.1', reason: `Comparative language ("${comparativeMatch[0]}") detected but no reference documents provided. Per Clause 14.1, comparisons must be substantiable.`, match: comparativeMatch[0] });
+        clausesFound.add('14');
+      }
+      if (efficacyMatch && !comparativeMatch) {
+        substantiationRisk += 2;
+        issues.push({ level: 'medium', clause: '6.2', reason: `Efficacy claim ("${efficacyMatch[0]}") detected without supporting documents. Upload substantiating evidence per Clause 6.2.`, match: efficacyMatch[0] });
+        clausesFound.add('6');
+      }
+      if (safetyMatch) {
+        substantiationRisk += 2;
+        issues.push({ level: 'medium', clause: '6.4', reason: `Safety-related language ("${safetyMatch[0]}") without supporting documents. Clause 6.4 requires safety claims reflect available evidence.`, match: safetyMatch[0] });
+        clausesFound.add('6');
+      }
+      if (statisticalMatch) {
+        substantiationRisk += 2;
+        issues.push({ level: 'medium', clause: '6.1', reason: `Statistical claim ("${statisticalMatch[0]}") without supporting documents. Statistical claims must have sound basis per Clause 6.1.`, match: statisticalMatch[0] });
+        clausesFound.add('6');
+      }
+    }
+
+    // Combined risk score: pattern matching + substantiation gaps
+    const combinedRisk = totalRisk + substantiationRisk;
+
+    // Find relevant PMCPA precedents (after substantiation so we include all clauses found)
+    setAnalysisStep('Finding relevant PMCPA precedents...');
+    await new Promise(r => setTimeout(r, 300));
+    const relevantCases = PMCPA_CASES.filter(c => {
+      // Match by clause number (now includes clauses from substantiation gaps)
+      const clauseMatch = Array.from(clausesFound).some(cl => 
+        c.clauses.some(x => x.startsWith(cl))
+      );
+      // Match by brand name
+      const brandMatch = foundBrands.some(b => 
+        c.drugs.some(d => d.toLowerCase() === b)
+      );
+      // Match by generic/molecule name
+      const genericMatch = foundGenerics.some(g => 
+        c.drugs.some(d => d.toLowerCase().includes(g)) ||
+        c.originalText?.toLowerCase().includes(g)
+      );
+      // Match by keywords in claim text against case summary
+      const keywordMatch = 
+        (textLower.includes('compar') && c.summary.toLowerCase().includes('compar')) ||
+        (textLower.includes('superior') && c.summary.toLowerCase().includes('mislead')) ||
+        (textLower.includes('safe') && c.summary.toLowerCase().includes('safe')) ||
+        (textLower.includes('efficacy') && c.summary.toLowerCase().includes('efficacy')) ||
+        (textLower.includes('substantiat') && c.summary.toLowerCase().includes('substantiat')) ||
+        (textLower.includes('claim') && c.summary.toLowerCase().includes('claim')) ||
+        (textLower.includes('data') && c.summary.toLowerCase().includes('data')) ||
+        (textLower.includes('study') && c.summary.toLowerCase().includes('study')) ||
+        (textLower.includes('patient') && c.summary.toLowerCase().includes('patient')) ||
+        (textLower.includes('prefer') && c.summary.toLowerCase().includes('prefer'));
+      // Match if substantiation issues found
+      const substMatch = substantiationRisk > 0 && 
+        (c.summary.toLowerCase().includes('substantiat') || 
+         c.clauses.some(x => x.startsWith('6') || x.startsWith('7') || x.startsWith('14')));
+      return clauseMatch || brandMatch || genericMatch || keywordMatch || substMatch;
+    }).slice(0, 5);
+
+    setAnalysisResult({ 
+      issues, 
+      patternRisk: totalRisk,
+      substantiationRisk,
+      totalRisk: combinedRisk,
+      riskLevel: combinedRisk >= 6 ? 'High' : combinedRisk >= 3 ? 'Medium' : 'Low', 
+      relevantCases, 
+      uploadedDocs: readyFiles.length,
+      docsAnalysed,
+      substantiationResults, substantiationScore, substantiationAnalysis, 
+      totalDocChars: readyFiles.reduce((s, f) => s + (f.content?.length || 0), 0),
+      recommendation: combinedRisk >= 6 ? 'High compliance risk. Revision strongly recommended before certification.' : combinedRisk >= 3 ? 'Moderate risk. Ensure robust substantiation.' : 'Lower risk but verify against full Code before certification.'
+    });
+    setAnalysisStep('');
+    setIsAnalysing(false);
+  };
+
+  const filteredCases = React.useMemo(() => {
+    if (!searchQuery.trim()) return PMCPA_CASES;
+    const q = searchQuery.toLowerCase().trim();
+    // Extract clause number if user searches "clause X.X" or just "X.X"
+    const clauseMatch = q.match(/(?:clause\s*)?(\d+(?:\.\d+)?)/);
+    const clauseNum = clauseMatch ? clauseMatch[1] : null;
+    
+    return PMCPA_CASES.filter(c => {
+      // Direct clause number search (e.g., "7.2" or "clause 7.2")
+      if (clauseNum) {
+        const clauseFound = c.clauses.some(cl => cl === clauseNum || cl.startsWith(clauseNum + '.') || cl.startsWith(clauseNum));
+        if (clauseFound) return true;
+      }
+      // Text search
+      return c.id.toLowerCase().includes(q) || 
+        c.company.toLowerCase().includes(q) || 
+        c.drugs.some(d => d.toLowerCase().includes(q)) ||
+        c.clauses.some(cl => cl.includes(q)) ||
+        c.therapy.toLowerCase().includes(q) ||
+        c.summary.toLowerCase().includes(q);
+    });
+  }, [searchQuery]);
+
+  const filteredClauses = React.useMemo(() => {
+    const entries = Object.entries(ABPI_CLAUSES);
+    if (!codeSearchQuery.trim()) return entries;
+    const q = codeSearchQuery.toLowerCase();
+    return entries.filter(([num, data]) => 
+      num.includes(q) || 
+      data.title.toLowerCase().includes(q) ||
+      data.fullText.toLowerCase().includes(q)
+    );
+  }, [codeSearchQuery]);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-cyan-50 p-4">
+      {selectedClauseModal && <ClauseModal clauseNum={selectedClauseModal} onClose={() => setSelectedClauseModal(null)} />}
+      {selectedCaseModal && <CaseModal caseData={selectedCaseModal} onClose={() => setSelectedCaseModal(null)} />}
+
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-bold text-slate-800">CompliCheck</h1>
+          <p className="text-cyan-600 font-medium">ABPI Code 2024 Compliance Analysis</p>
+          <p className="text-xs text-slate-400 mt-1">by Catalyst Health</p>
+        </div>
+
+        {/* API Key Configuration */}
+        {showApiKeyInput ? (
+          <div className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-amber-600">🔑</span>
+              <span className="font-medium text-amber-800">Claude API Key Required for AI Substantiation</span>
+            </div>
+            <p className="text-sm text-amber-700 mb-3">Get your API key from <a href="https://console.anthropic.com/" target="_blank" className="underline">console.anthropic.com</a></p>
+            <div className="flex gap-2">
+              <input 
+                type="password" 
+                placeholder="sk-ant-api..." 
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                className="flex-1 px-3 py-2 border rounded text-sm"
+              />
+              <button 
+                onClick={() => saveApiKey(apiKey)}
+                disabled={!apiKey.startsWith('sk-')}
+                className="px-4 py-2 bg-amber-600 text-white rounded text-sm font-medium disabled:opacity-50"
+              >
+                Save Key
+              </button>
+            </div>
+            <p className="text-xs text-amber-600 mt-2">Key is stored locally in your browser only</p>
+          </div>
+        ) : (
+          <div className="mb-4 flex justify-end">
+            <button 
+              onClick={() => setShowApiKeyInput(true)}
+              className="text-xs text-slate-500 hover:text-slate-700 flex items-center gap-1"
+            >
+              🔑 {apiKey ? 'Change' : 'Set'} API Key
+            </button>
+          </div>
+        )}
+
+        <div className="flex gap-2 mb-6 bg-white rounded-lg p-1 shadow">
+          {[
+            { id: 'check', label: '✓ Check Claim' },
+            { id: 'code', label: '📖 ABPI Code' },
+            { id: 'search', label: '🔍 Cases' }
+          ].map(tab => (
+            <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex-1 py-3 px-4 rounded-md font-medium transition-all ${activeTab === tab.id ? 'bg-cyan-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === 'check' && (
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold mb-4 text-slate-800">Analyse Promotional Claim</h2>
+            <textarea 
+              value={claimText} 
+              onChange={(e) => setClaimText(e.target.value)} 
+              placeholder="Paste your promotional claim here...
+
+Example: 'Product X demonstrated superior efficacy compared to Humira with an 85% response rate. Safe and well-tolerated. Patients prefer monthly dosing.'" 
+              className="w-full h-36 p-4 border border-slate-200 rounded-lg mb-4 focus:ring-2 focus:ring-cyan-500 focus:outline-none" 
+            />
+            
+            <div className="mb-4 p-4 bg-slate-50 rounded-lg border border-dashed border-slate-300">
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-medium text-slate-700">📎 Reference Documents (for substantiation)</label>
+                {fileReadingStatus && <span className="text-xs text-cyan-600">{fileReadingStatus}</span>}
+              </div>
+              <p className="text-xs text-slate-500 mb-3">Upload clinical studies, SmPC, trial data or other substantiation documents. AI will check if your claims are supported.</p>
+              <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-cyan-50 text-cyan-700 rounded-lg hover:bg-cyan-100 font-medium text-sm">
+                <span>+ Add Documents</span>
+                <input type="file" multiple accept=".txt,.pdf,.csv,.md" onChange={handleFileUpload} className="hidden" />
+              </label>
+              {uploadedFiles.length > 0 && (
+                <div className="mt-3 space-y-2">
+                  {uploadedFiles.map(file => (
+                    <div key={file.id} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div className="flex items-center gap-2">
+                        <span className={file.processing ? 'text-amber-500' : file.extracted ? 'text-green-500' : 'text-red-500'}>
+                          {file.processing ? '⏳' : file.extracted ? '✓' : '✗'}
+                        </span>
+                        <span className="text-sm font-medium">{file.name}</span>
+                        <span className="text-xs text-slate-400">{file.size}</span>
+                        {file.extracted && <span className="text-xs text-green-600">({file.content?.length?.toLocaleString()} chars)</span>}
+                        {file.error && <span className="text-xs text-red-500">{file.error}</span>}
+                      </div>
+                      <button onClick={() => removeFile(file.id)} className="text-red-500 hover:text-red-700 text-sm">✕</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button onClick={analyseClaim} disabled={isAnalysing || !claimText.trim()} className="w-full py-3 bg-cyan-600 text-white rounded-lg font-semibold hover:bg-cyan-700 disabled:bg-slate-300 disabled:cursor-not-allowed">
+              {isAnalysing ? analysisStep || 'Analysing...' : uploadedFiles.length > 0 ? '🔍 Check Compliance + Substantiation' : '🔍 Check ABPI Compliance'}
+            </button>
+
+            {analysisResult && (
+              <div className="mt-6 space-y-4">
+                {/* Substantiation Results - if documents uploaded */}
+                {analysisResult.uploadedDocs > 0 && (
+                  <div className={`p-5 rounded-lg border-2 ${analysisResult.substantiationScore >= 70 ? 'bg-green-50 border-green-200' : analysisResult.substantiationScore >= 40 ? 'bg-amber-50 border-amber-200' : 'bg-red-50 border-red-200'}`}>
+                    <div className="flex items-center gap-4 mb-3">
+                      <span className="text-3xl">{analysisResult.substantiationScore >= 70 ? '✅' : analysisResult.substantiationScore >= 40 ? '⚠️' : '❌'}</span>
+                      <div className="flex-1">
+                        <h3 className="font-bold text-lg">Substantiation Score</h3>
+                        <div className="w-full bg-slate-200 rounded-full h-3 mt-1">
+                          <div className={`h-3 rounded-full ${analysisResult.substantiationScore >= 70 ? 'bg-green-500' : analysisResult.substantiationScore >= 40 ? 'bg-amber-500' : 'bg-red-500'}`} style={{ width: `${analysisResult.substantiationScore}%` }} />
+                        </div>
+                      </div>
+                      <span className="font-bold text-2xl">{analysisResult.substantiationScore}%</span>
+                    </div>
+                    <p className="text-xs text-slate-500 mb-2">✓ Analysed {analysisResult.docsAnalysed || analysisResult.uploadedDocs} document(s) • {analysisResult.totalDocChars?.toLocaleString()} total characters</p>
+                    {analysisResult.substantiationAnalysis && <p className="text-sm text-slate-700 mb-3">{analysisResult.substantiationAnalysis}</p>}
+                    {analysisResult.substantiationResults?.length > 0 && (
+                      <div className="space-y-2 mt-3">
+                        <h4 className="font-semibold text-sm">Individual Claims:</h4>
+                        {analysisResult.substantiationResults.map((item, idx) => (
+                          <div key={idx} className={`p-3 rounded border-l-4 ${item.supported ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`}>
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <span>{item.supported ? '✓' : '✗'}</span>
+                              <span className="text-xs px-2 py-0.5 bg-slate-200 rounded">{item.type}</span>
+                              {item.sourceDoc && item.sourceDoc !== 'None' && (
+                                <span className="text-xs px-2 py-0.5 bg-cyan-100 text-cyan-700 rounded">📄 {item.sourceDoc}</span>
+                              )}
+                            </div>
+                            <p className="text-sm font-medium">"{item.claim}"</p>
+                            <p className="text-xs text-slate-600 mt-1">{item.evidence}</p>
+                            {item.concern && <p className="text-xs text-amber-700 mt-1">⚠️ {item.concern}</p>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div className={`p-5 rounded-lg ${analysisResult.riskLevel === 'High' ? 'bg-red-50 border-2 border-red-200' : analysisResult.riskLevel === 'Medium' ? 'bg-amber-50 border-2 border-amber-200' : 'bg-green-50 border-2 border-green-200'}`}>
+                  <div className="flex items-center gap-4">
+                    <span className="text-4xl">{analysisResult.riskLevel === 'High' ? '🔴' : analysisResult.riskLevel === 'Medium' ? '🟡' : '🟢'}</span>
+                    <div className="flex-1">
+                      <h3 className="font-bold text-xl">{analysisResult.riskLevel} Compliance Risk</h3>
+                      <p className="text-sm text-slate-600 mt-1">{analysisResult.recommendation}</p>
+                    </div>
+                    <div className="text-right">
+                      <span className="font-mono text-2xl font-bold">{analysisResult.totalRisk}</span>
+                      <p className="text-xs text-slate-500">Risk Score</p>
+                    </div>
+                  </div>
+                  <details className="mt-3 text-xs text-slate-500">
+                    <summary className="cursor-pointer hover:text-slate-700">How is risk calculated?</summary>
+                    <div className="mt-2 p-3 bg-white rounded border text-slate-600">
+                      <p className="mb-2"><strong>Your Risk Score Breakdown:</strong></p>
+                      <div className="flex gap-4 mb-3 text-sm">
+                        <div className="bg-slate-100 p-2 rounded">
+                          <span className="font-semibold">Pattern Matching:</span> {analysisResult.patternRisk || 0}
+                        </div>
+                        <div className="bg-slate-100 p-2 rounded">
+                          <span className="font-semibold">Substantiation Gaps:</span> {analysisResult.substantiationRisk || 0}
+                        </div>
+                        <div className="bg-cyan-100 p-2 rounded font-bold">
+                          Total: {analysisResult.totalRisk}
+                        </div>
+                      </div>
+                      <p className="mb-2"><strong>Pattern Matching Points:</strong></p>
+                      <ul className="list-disc list-inside space-y-1 mb-3">
+                        <li>Competitor <strong>brand</strong> mentioned: +4 points</li>
+                        <li>Competitor <strong>company</strong> mentioned: +3 points</li>
+                        <li><strong>Generic/molecule</strong> name: +2 points</li>
+                        <li><strong>High-risk</strong> pattern (superlatives, "safe", absolutes): +3 each</li>
+                        <li><strong>Medium-risk</strong> pattern (comparisons, "proven"): +2 each</li>
+                        <li><strong>Low-risk</strong> pattern ("new", convenience): +1 each</li>
+                      </ul>
+                      <p className="mb-2"><strong>Substantiation Gap Points (from AI analysis):</strong></p>
+                      <ul className="list-disc list-inside space-y-1 mb-3">
+                        <li><strong>Unsubstantiated comparative claim:</strong> +4 (Clause 14.1)</li>
+                        <li><strong>Unsubstantiated safety claim:</strong> +4 (Clause 6.4)</li>
+                        <li><strong>Unsubstantiated efficacy claim:</strong> +3 (Clause 6.2)</li>
+                        <li><strong>Unsubstantiated statistical claim:</strong> +3 (Clause 6.1)</li>
+                        <li><strong>Other unsubstantiated claims:</strong> +2 (Clause 6.2)</li>
+                        <li><strong>Claim with regulatory concern:</strong> +1 (Clause 6.1)</li>
+                      </ul>
+                      <p><strong>Risk Levels:</strong> 🔴 High (≥6) • 🟡 Medium (3-5) • 🟢 Low (&lt;3)</p>
+                    </div>
+                  </details>
+                </div>
+
+                {analysisResult.issues.length > 0 && (
+                  <div className="bg-white border rounded-lg p-5">
+                    <h3 className="font-semibold mb-4 text-lg">⚠️ Issues ({analysisResult.issues.length})</h3>
+                    <div className="space-y-3">
+                      {analysisResult.issues.map((issue, idx) => (
+                        <div key={idx} className={`p-4 rounded-lg border-l-4 ${issue.level === 'high' ? 'bg-red-50 border-red-500' : issue.level === 'medium' ? 'bg-amber-50 border-amber-500' : 'bg-blue-50 border-blue-500'}`}>
+                          <div className="flex items-center gap-2 mb-2">
+                            <button onClick={() => setSelectedClauseModal(issue.clause)} className="text-sm font-mono bg-white px-3 py-1 rounded border hover:bg-slate-50 font-semibold">Clause {issue.clause} →</button>
+                            <span className={`text-xs px-2 py-1 rounded font-medium ${issue.level === 'high' ? 'bg-red-200 text-red-800' : issue.level === 'medium' ? 'bg-amber-200 text-amber-800' : 'bg-blue-200 text-blue-800'}`}>{issue.level.toUpperCase()}</span>
+                          </div>
+                          <p className="text-sm text-slate-700">{issue.reason}</p>
+                          <p className="text-xs text-slate-500 mt-2 font-mono bg-white inline-block px-2 py-1 rounded">Triggered by: "{issue.match}"</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {analysisResult.relevantCases.length > 0 && (
+                  <div className="bg-white border rounded-lg p-5">
+                    <h3 className="font-semibold mb-4 text-lg">📚 Relevant PMCPA Cases</h3>
+                    <div className="space-y-3">
+                      {analysisResult.relevantCases.map((c, idx) => (
+                        <div key={idx} onClick={() => setSelectedCaseModal(c)} className="p-4 border rounded-lg cursor-pointer hover:border-cyan-400 hover:shadow-md bg-slate-50 hover:bg-white">
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="font-mono text-cyan-700 font-bold">{c.id}</span>
+                            <span className={`text-xs px-2 py-1 rounded font-medium ${c.outcome.includes('Breach') ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`}>{c.outcome}</span>
+                          </div>
+                          <p className="text-sm text-slate-700 mb-2">{c.summary}</p>
+                          <p className="text-xs text-cyan-600 font-medium">Click for full details + original PMCPA text →</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'code' && (
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold mb-2 text-slate-800">ABPI Code of Practice 2024</h2>
+            <p className="text-sm text-slate-600 mb-4">Verbatim clause text from the official Code</p>
+            <input type="text" value={codeSearchQuery} onChange={(e) => setCodeSearchQuery(e.target.value)} placeholder="Search clauses..." className="w-full p-3 border border-slate-200 rounded-lg mb-4 focus:ring-2 focus:ring-cyan-500 focus:outline-none" />
+            <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+              {filteredClauses.map(([num, data]) => (
+                <div key={num} className="border rounded-lg overflow-hidden">
+                  <div onClick={() => setExpandedClause(expandedClause === num ? null : num)} className="p-4 bg-slate-50 cursor-pointer hover:bg-slate-100 flex justify-between items-center">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="font-mono font-bold text-cyan-700">Clause {num}</span>
+                      <span className="text-slate-700 font-medium">{data.title}</span>
+                      <span className={`text-xs px-2 py-0.5 rounded ${data.risk === 'High' ? 'bg-red-100 text-red-700' : data.risk === 'Medium' ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'}`}>{data.risk}</span>
+                    </div>
+                    <span className="text-slate-400 text-xl">{expandedClause === num ? '−' : '+'}</span>
+                  </div>
+                  {expandedClause === num && (
+                    <div className="p-5 border-t bg-white">
+                      <div className="text-xs text-slate-500 mb-3 uppercase tracking-wide">{data.section}</div>
+                      <div className="whitespace-pre-line text-sm text-slate-700 mb-4 leading-relaxed font-mono bg-slate-50 p-4 rounded border">{data.fullText}</div>
+                      {data.supplementary && (
+                        <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+                          <div className="font-semibold text-amber-800 text-sm mb-2">Supplementary Information</div>
+                          <div className="text-sm text-slate-700 whitespace-pre-line">{data.supplementary}</div>
+                        </div>
+                      )}
+                      <button onClick={() => setSelectedClauseModal(num)} className="mt-4 text-sm text-cyan-600 hover:text-cyan-800 font-medium">View full modal →</button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'search' && (
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold mb-2 text-slate-800">PMCPA Case Database</h2>
+            <p className="text-sm text-slate-600 mb-4">Click any case to view original unedited PMCPA text</p>
+            <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search cases..." className="w-full p-3 border border-slate-200 rounded-lg mb-4 focus:ring-2 focus:ring-cyan-500 focus:outline-none" />
+            <div className="space-y-3 max-h-[60vh] overflow-y-auto">
+              {filteredCases.map((c, idx) => (
+                <div key={idx} onClick={() => setSelectedCaseModal(c)} className="border rounded-lg p-4 cursor-pointer hover:border-cyan-400 hover:shadow-md">
+                  <div className="flex items-center gap-2 mb-2 flex-wrap">
+                    <span className="font-mono text-cyan-700 font-bold">{c.id}</span>
+                    <span className="text-slate-500">vs</span>
+                    <span className="font-medium text-slate-800">{c.company}</span>
+                    <span className={`text-xs px-2 py-1 rounded font-medium ml-auto ${c.outcome.includes('Breach') ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`}>{c.outcome}</span>
+                  </div>
+                  <p className="text-sm text-slate-600 mb-3">{c.summary}</p>
+                  <div className="flex gap-2 flex-wrap">
+                    {c.drugs.map(d => <span key={d} className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">{d}</span>)}
+                    {c.clauses.map(cl => <span key={cl} className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Clause {cl}</span>)}
+                  </div>
+                  <p className="text-xs text-cyan-600 mt-3 font-medium">Click for original PMCPA text + link to source →</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-8 text-center text-slate-500 text-sm">
+          <p>Demo by <strong>Catalyst Health</strong> • ABPI Code 2024</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Render the app
+const container = document.getElementById('root');
+const root = ReactDOM.createRoot(container);
+root.render(<CompliCheck />);
+  </script>
+</body>
+</html>
